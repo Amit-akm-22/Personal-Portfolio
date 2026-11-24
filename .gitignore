@@ -8,4 +8,4 @@ dist-ssr
 .DS_Store
 .vscode
 .idea
-server/data
+server/data/sessions.json

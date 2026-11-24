@@ -3,7 +3,7 @@ import FadeIn from './FadeIn';
 import { useContent } from '../lib/ContentContext';
 
 const AchievementsSection = () => {
-  const { content } = useContent();
+  const { content, loading } = useContent();
   const achievements = content.achievements;
 
   return (
@@ -34,6 +34,19 @@ const AchievementsSection = () => {
 
       <div className="mx-auto max-w-[1400px]">
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
+          {achievements.length === 0 && loading && [0, 1].map((i) => (
+            <div key={i} className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-[#1A1A1A] animate-pulse">
+              <div className="h-[260px] bg-[#222222] border-b border-white/[0.06]" />
+              <div className="flex flex-1 flex-col p-6 sm:p-8 gap-4">
+                <div className="h-3 w-16 bg-white/10 rounded" />
+                <div className="h-3 w-24 bg-white/10 rounded" />
+                <div className="h-8 w-3/4 bg-white/10 rounded" />
+                <div className="h-3 w-full bg-white/10 rounded" />
+                <div className="h-3 w-5/6 bg-white/10 rounded" />
+                <div className="mt-auto h-10 w-full bg-white/10 rounded-lg" />
+              </div>
+            </div>
+          ))}
           {achievements.map((achievement, i) => (
             <FadeIn key={achievement.id} delay={i * 0.1} y={30}>
               <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-[#1A1A1A] transition-transform duration-300 hover:-translate-y-2">

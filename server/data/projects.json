@@ -1,7 +1,34 @@
 [
   {
-    "id": "personal-portfolio",
+    "id": "ai-powered-pdf-question-answering-system",
     "number": "01",
+    "category": "AI",
+    "name": "AI-Powered PDF Question Answering System",
+    "description": "A production-ready, full-stack web application leveraging Retrieval-Augmented Generation (RAG) to let users have context-aware conversations with uploaded PDF documents. The app features smart semantic search, exact source citations pointing to file names and page numbers, speech-to-text voice input, text-to-speech reading, and real-time streaming-like chat.\r\n",
+    "impact": "Demonstrates clean implementation of a local vector database (ChromaDB) integrated with local embeddings (all-MiniLM-L6-v2) for secure semantic search. It showcases full-stack AI integration using FastAPI and React, custom prompt engineering, streaming chat delivery, and an analytics suite tracking accuracy and query performance.\r\n",
+    "liveUrl": "https://my-docuchat.vercel.app",
+    "githubUrl": "https://github.com/Amit-akm-22/AI-Powered-PDF-Question-Answering-System-using-RAG",
+    "tech": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Fast API",
+      "Lang Chain",
+      "Chroma DB",
+      "Google Gemini API"
+    ],
+    "heroImage": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1782892537/portfolio_uploads/1782892533847-Screenshot-2026-06-26-113246.jpg",
+    "galleryImages": [
+      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1782892538/portfolio_uploads/1782892536775-Screenshot-2026-06-19-213256.png"
+    ],
+    "col1Image2": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1782892537/portfolio_uploads/1782892533847-Screenshot-2026-06-26-113246.jpg",
+    "col2Image": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1782892538/portfolio_uploads/1782892536775-Screenshot-2026-06-19-213256.png",
+    "accent": "#7EB8F7",
+    "year": "2026"
+  },
+  {
+    "id": "personal-portfolio",
+    "number": "02",
     "category": "Full Stack ",
     "name": "Personal Portfolio",
     "description": "A modern personal portfolio website showcasing projects, achievements, certificates, education, skills, and contact information with a dynamic admin panel for managing content.",
@@ -27,15 +54,18 @@
   },
   {
     "id": "nbn-mits-desk",
-    "number": "02",
+    "number": "03",
     "category": "Full Stack",
     "name": "Nbn  Mits Desk",
-    "description": "MITS NbN Desk is a paperless student request portal for NOC, Bonafide, No Dues, and approvals.",
-    "impact": "",
+    "description": "MITS One Desk (NbN Desk) is a centralized, paperless student request portal designed to modernize campus administration. Built entirely with the MERN stack, it digitalizes tedious administrative workflows such as NOC approvals, Bonafide certificate generation, and No Dues clearances. By moving these processes online, the platform significantly reduces processing time, eliminates paperwork, and provides complete transparency for both students and faculty members.",
+    "impact": "Streamlined Workflows: Replaced slow, paper-based administrative processes with a fully digital, trackable workflow.\r\nRole-Based Access Control (RBAC): Implemented secure, tailored dashboards for Students, Faculty, and Administrators to manage and track requests in real-time.\r\nTime Efficiency: Drastically reduced certificate and clearance approval times by providing instant status updates and eliminating physical queues.\r\nScalable Architecture: Engineered a robust backend REST API with Express and MongoDB capable of handling high volumes of concurrent student requests during peak clearance seasons.",
     "liveUrl": "https://nbn.mitsgwalior.in/",
     "githubUrl": "https://github.com/Amit-akm-22/MITS-One-Desk",
     "tech": [
-      "React Node.js Express MongoDB"
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB"
     ],
     "heroImage": "/uploads/1779978448442-Screenshot-2026-05-22-190652.png",
     "galleryImages": [
@@ -48,7 +78,7 @@
   },
   {
     "id": "divya-yatra-smart-pilgrimage-assistance-system",
-    "number": "03",
+    "number": "04",
     "category": "Full Stack ",
     "name": " Divya Yatra – Smart Pilgrimage Assistance System",
     "description": "Divya Yatra is an AI-powered smart pilgrimage management platform designed for Simhastha 2028. The system focuses on smart mobility, crowd intelligence, safety, and digital engagement for pilgrims.",
@@ -69,7 +99,7 @@
   },
   {
     "id": "travel-accommodation-platform",
-    "number": "04",
+    "number": "05",
     "category": "Full Stack ",
     "name": "Travel Accommodation Platform",
     "description": "WonderLust is a modern, high-end travel booking platform designed to connect travelers with unique stays and experiences. Built with the MERN Stack, it features a stunning Glassmorphism UI, Dynamic UPI Payments, and Interactive Maps.",
@@ -90,7 +120,7 @@
   },
   {
     "id": "eduvault-digital-document-locker",
-    "number": "05",
+    "number": "06",
     "category": "Full Stack ",
     "name": "EduVault - Digital Document Locker",
     "description": "EduVault is a secure MERN stack application allowing users to store and manage personal documents like certificates, resumes, and IDs",
@@ -111,7 +141,7 @@
   },
   {
     "id": "run-time-qr-generator",
-    "number": "06",
+    "number": "07",
     "category": "HTML",
     "name": "Run-Time QR Generator",
     "description": "Create flawless, scannable UPI payment QR codes instantly directly in your browser. This application provides a beautifully crafted premium dark mode interface with offline capabilities — your data is never sent to any server.\r\n\r\n",

@@ -4,7 +4,7 @@ import FadeIn from './FadeIn';
 import { useContent } from '../lib/ContentContext';
 
 const ConnectSection = () => {
-  const { content } = useContent();
+  const { content, loading } = useContent();
   const profile = content.profile;
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState('');
@@ -71,7 +71,9 @@ const ConnectSection = () => {
                 </a>
               </div>
               <div className="w-full overflow-hidden rounded-xl border border-white/[0.06] bg-black shadow-inner aspect-[4/3] sm:aspect-auto sm:h-[350px]">
-                {profile.githubImage ? (
+                {loading && !profile.githubImage ? (
+                  <div className="w-full h-full bg-[#222222] animate-pulse" />
+                ) : profile.githubImage ? (
                   <img src={profile.githubImage} alt="GitHub Profile" className="w-full h-full object-cover object-top opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-[#D7E2EA]/20 text-sm font-bold tracking-widest uppercase">
@@ -100,7 +102,9 @@ const ConnectSection = () => {
                 </a>
               </div>
               <div className="w-full overflow-hidden rounded-xl border border-white/[0.06] bg-black shadow-inner aspect-[4/3] sm:aspect-auto sm:h-[350px]">
-                {profile.linkedinImage ? (
+                {loading && !profile.linkedinImage ? (
+                  <div className="w-full h-full bg-[#222222] animate-pulse" />
+                ) : profile.linkedinImage ? (
                   <img src={profile.linkedinImage} alt="LinkedIn Profile" className="w-full h-full object-cover object-top opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-[#D7E2EA]/20 text-sm font-bold tracking-widest uppercase">
