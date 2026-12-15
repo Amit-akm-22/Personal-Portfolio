@@ -22,7 +22,7 @@ const ExperienceLogo = ({ logo, company, accent }: { logo?: string; company: str
     <div
       className="flex h-full w-full items-center justify-center rounded-xl p-5"
       style={{
-        background: `linear-gradient(135deg, ${accent}18, #0A0A0A 60%, #151515)`,
+        background: `linear-gradient(135deg, ${accent}22, #0C0C0C 52%, #181818)`,
       }}
     >
       <Briefcase size={48} className="text-white/25" />
@@ -64,49 +64,37 @@ const ExperienceSection = () => {
         <div className="flex flex-col gap-6 sm:gap-8">
           {experience.map((item, i) => (
             <FadeIn key={item.id} delay={Math.min(i * 0.08, 0.24)} y={24}>
-              <article className="flex flex-col sm:flex-row overflow-hidden rounded-2xl border border-white/[0.06] bg-[#161616] transition-transform duration-300 hover:-translate-y-1 hover:border-white/[0.15]">
-                <div className="flex h-[180px] sm:h-auto sm:w-[220px] items-center justify-center border-b sm:border-b-0 sm:border-r border-white/[0.06] bg-[#0A0A0A] p-6 shrink-0">
-                  <ExperienceLogo logo={item.logo} company={item.company} accent={item.accent || '#3B82F6'} />
+              <article className="flex flex-col sm:flex-row overflow-hidden rounded-2xl border border-white/[0.06] bg-[#1A1A1A] transition-transform duration-300 hover:-translate-y-2">
+                <div className="flex h-[180px] sm:h-auto sm:w-[220px] items-center justify-center border-b sm:border-b-0 sm:border-r border-white/[0.06] bg-[#0C0C0C] p-6 shrink-0">
+                  <ExperienceLogo logo={item.logo} company={item.company} accent={item.accent || '#7EB8F7'} />
                 </div>
 
                 <div className="flex flex-1 flex-col p-6 sm:p-8 justify-center">
-                  <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/45">
-                      {item.duration}
-                    </span>
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white/35">
+                    <span>{item.duration}</span>
                     {item.location && (
-                      <span
-                        className="rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wider"
-                        style={{
-                          color: item.accent || '#3B82F6',
-                          borderColor: `${item.accent || '#3B82F6'}35`,
-                          backgroundColor: `${item.accent || '#3B82F6'}14`,
-                        }}
-                      >
+                      <span className="rounded-md border border-white/10 bg-white/[0.02] px-3 py-1 text-[10px] font-medium normal-case tracking-wide text-white/60">
                         {item.location}
                       </span>
                     )}
                   </div>
 
-                  <h3 className="mb-1.5 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
+                  <h3 className="mb-3 text-[1.65rem] font-semibold leading-[1.18] tracking-normal text-white sm:text-[2rem]">
                     {item.role}
                   </h3>
 
-                  <p className="mb-5 text-sm font-semibold text-[#D7E2EA]/75">
+                  <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
                     {item.company}
                   </p>
 
                   {(item.highlights || []).length > 0 && (
-                    <ul className="space-y-2.5 border-t border-white/[0.06] pt-4">
+                    <ul className="space-y-3 border-t border-white/[0.06] pt-5">
                       {(item.highlights || []).map((point, idx) => (
                         <li
                           key={`${item.id}-pt-${idx}`}
-                          className="flex items-start gap-3 text-sm font-light leading-relaxed text-white/60"
+                          className="flex items-start gap-3 text-sm font-light leading-relaxed text-white/50"
                         >
-                          <span
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
-                            style={{ backgroundColor: item.accent || '#3B82F6' }}
-                          />
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/40" />
                           <span>{point}</span>
                         </li>
                       ))}
