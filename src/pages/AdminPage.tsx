@@ -159,16 +159,21 @@ const AdminPage = () => {
 
   const loadContent = async () => {
     setLoading(true);
-    const nextContent = await getPortfolioContent();
-    setContent({
-      projects: nextContent.projects,
-      achievements: nextContent.achievements,
-      certificates: nextContent.certificates,
-      education: nextContent.education,
-      profile: [],
-    });
-    setProfile(nextContent.profile);
-    setLoading(false);
+    try {
+      const nextContent = await getPortfolioContent({ fallbackOnEmpty: false });
+      setContent({
+        projects: nextContent.projects,
+        achievements: nextContent.achievements,
+        certificates: nextContent.certificates,
+        education: nextContent.education,
+        profile: [],
+      });
+      setProfile(nextContent.profile);
+    } catch {
+      setStatus('Could not reach backend API. Showing cached or default content failed.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -457,14 +462,14 @@ const AdminPage = () => {
             </div>
           )}
 
-          {activeType === 'profile' ? (
-            <ProfileForm profile={profile} onSaved={loadContent} onAuthError={() => { clearAdminToken(); setAuthenticated(false); }} />
-          ) : loading ? (
+          {loading ? (
             <div className="grid min-h-[420px] place-items-center rounded-3xl border border-white/[0.08] bg-white/[0.02] text-white/50">
               <span className="flex items-center gap-3">
                 <Loader2 className="animate-spin" size={20} /> Loading content
               </span>
             </div>
+          ) : activeType === 'profile' ? (
+            <ProfileForm key={JSON.stringify(profile || {})} profile={profile} onSaved={loadContent} onAuthError={() => { clearAdminToken(); setAuthenticated(false); }} />
           ) : visibleItems.length === 0 ? (
             <div className="grid min-h-[420px] place-items-center rounded-3xl border border-white/[0.08] bg-white/[0.02] text-center">
               <div>

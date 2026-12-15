@@ -1,6 +1,18 @@
-import { motion, useInView, useAnimation } from 'framer-motion';
-import type { ReactNode, ElementType } from 'react';
-import { useRef, useEffect } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
+import type { ReactNode, CSSProperties, ComponentType } from 'react';
+import { useRef, useState, useEffect } from 'react';
+
+type SupportedTag = 'div' | 'section' | 'article' | 'header' | 'footer' | 'span' | 'p';
+
+const MOTION_COMPONENTS: Record<SupportedTag, ComponentType<any>> = {
+  div: motion.div,
+  section: motion.section,
+  article: motion.article,
+  header: motion.header,
+  footer: motion.footer,
+  span: motion.span,
+  p: motion.p,
+};
 
 interface FadeInProps {
   children: ReactNode;
@@ -8,51 +20,85 @@ interface FadeInProps {
   duration?: number;
   x?: number;
   y?: number;
-  as?: ElementType;
+  as?: SupportedTag;
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
+  immediate?: boolean;
 }
 
 const FadeIn = ({
   children,
   delay = 0,
-  duration = 0.7,
+  duration = 0.55,
   x = 0,
-  y = 30,
+  y = 24,
   as = 'div',
   className,
   style,
+  immediate = false,
 }: FadeInProps) => {
-  const MotionComponent = motion.create(as as ElementType);
+  const MotionComponent = MOTION_COMPONENTS[as] || motion.div;
   const ref = useRef<HTMLDivElement>(null);
-  const controls = useAnimation();
-  // amount:0 means trigger as soon as ANY part enters view
-  const isInView = useInView(ref, { once: true, amount: 0, margin: '0px 0px -50px 0px' });
+  const prefersReducedMotion = useReducedMotion();
+  const isInView = useInView(ref, {
+    once: true,
+    amount: 0,
+    margin: '120px 0px 120px 0px',
+  });
+  const [visible, setVisible] = useState(Boolean(immediate || prefersReducedMotion));
 
   useEffect(() => {
-    if (isInView) {
-      controls.start({ opacity: 1, x: 0, y: 0 });
+    if (immediate || prefersReducedMotion || isInView) {
+      setVisible(true);
     }
-  }, [isInView, controls]);
+  }, [immediate, prefersReducedMotion, isInView]);
 
-  // Fallback: if element never enters view within 1.5s (e.g. already on screen but
-  // IntersectionObserver fired before content was mounted), force animate it in.
+  // Safety guard: check bounding rect and fallback timer so elements can never get stuck at opacity: 0
   useEffect(() => {
-    const timer = setTimeout(() => {
-      controls.start({ opacity: 1, x: 0, y: 0 });
-    }, 1500 + delay * 1000);
-    return () => clearTimeout(timer);
-  }, [controls, delay]);
+    if (visible) return;
+
+    const checkPosition = () => {
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 140) {
+        setVisible(true);
+      }
+    };
+
+    checkPosition();
+
+    const cappedDelay = Math.min(delay, 0.35);
+    const timer = window.setTimeout(() => {
+      setVisible(true);
+    }, 1200 + cappedDelay * 1000);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [visible, delay]);
+
+  if (prefersReducedMotion) {
+    const Tag = as;
+    return (
+      <Tag className={className} style={style}>
+        {children}
+      </Tag>
+    );
+  }
+
+  const effectiveDelay = immediate ? Math.min(delay, 0.4) : Math.min(delay, 0.3);
+  const effectiveDuration = Math.min(duration, 0.6);
 
   return (
     <MotionComponent
       ref={ref}
-      animate={controls}
-      initial={{ opacity: 0, x, y }}
+      initial={immediate ? { opacity: 0, x, y } : { opacity: 0, x, y }}
+      animate={visible ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x, y }}
       transition={{
-        delay,
-        duration,
-        ease: [0.25, 0.1, 0.25, 1],
+        delay: effectiveDelay,
+        duration: effectiveDuration,
+        ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
       style={style}

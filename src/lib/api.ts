@@ -1,8 +1,8 @@
-import { ACHIEVEMENTS } from '../data/achievements';
-import { BLOGS } from '../data/blogs';
-import { CERTIFICATES } from '../data/certificates';
-import { EDUCATION } from '../data/education';
-import { PROJECTS } from '../data/projects';
+import { ACHIEVEMENTS, AchievementData } from '../data/achievements';
+import { BLOGS, BlogData } from '../data/blogs';
+import { CERTIFICATES, CertificateData } from '../data/certificates';
+import { EDUCATION, EducationData } from '../data/education';
+import { PROJECTS, ProjectData } from '../data/projects';
 
 export const API_BASE = import.meta.env.VITE_API_BASE || (import.meta.env.DEV ? 'http://localhost:4000' : '');
 const ADMIN_TOKEN_KEY = 'portfolio_admin_token';
@@ -17,11 +17,11 @@ export interface ProfileData {
 }
 
 export interface PortfolioContent {
-  projects: typeof PROJECTS;
-  achievements: typeof ACHIEVEMENTS;
-  certificates: typeof CERTIFICATES;
-  blogs: typeof BLOGS;
-  education: typeof EDUCATION;
+  projects: ProjectData[];
+  achievements: AchievementData[];
+  certificates: CertificateData[];
+  blogs: BlogData[];
+  education: EducationData[];
   profile: ProfileData;
 }
 
@@ -40,6 +40,144 @@ export const fallbackContent: PortfolioContent = {
     phone: '+91 6264677098'
   }
 };
+
+export const normalizeExternalUrl = (url?: string): string => {
+  const trimmed = String(url || '').trim();
+  if (!trimmed || trimmed === '#') return '';
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (trimmed.startsWith('/')) return trimmed;
+  return `https://${trimmed}`;
+};
+
+const ensureStringArray = (value: unknown): string[] =>
+  Array.isArray(value) ? value.map((item) => String(item || '')).filter(Boolean) : [];
+
+const sanitizeProjects = (items: unknown): ProjectData[] =>
+  Array.isArray(items)
+    ? items
+        .filter((item): item is Record<string, any> => Boolean(item && typeof item === 'object'))
+        .map((item, idx) => ({
+          id: String(item.id || `project-${idx + 1}`),
+          number: String(item.number || String(idx + 1).padStart(2, '0')),
+          category: String(item.category || 'Project'),
+          name: String(item.name || 'Untitled Project'),
+          description: String(item.description || ''),
+          impact: String(item.impact || ''),
+          liveUrl: String(item.liveUrl || '#'),
+          githubUrl: String(item.githubUrl || '#'),
+          tech: Array.isArray(item.tech) ? item.tech.map(String) : item.tech ? [String(item.tech)] : [],
+          heroImage: String(item.heroImage || ''),
+          galleryImages: ensureStringArray(item.galleryImages),
+          col1Image2: String(item.col1Image2 || ''),
+          col2Image: String(item.col2Image || ''),
+          accent: String(item.accent || '#7EB8F7'),
+          year: String(item.year || ''),
+        }))
+    : [];
+
+const sanitizeAchievements = (items: unknown): AchievementData[] =>
+  Array.isArray(items)
+    ? items
+        .filter((item): item is Record<string, any> => Boolean(item && typeof item === 'object'))
+        .map((item, idx) => ({
+          id: String(item.id || `achievement-${idx + 1}`),
+          number: String(item.number || String(idx + 1).padStart(2, '0')),
+          title: String(item.title || 'Untitled Achievement'),
+          issuer: String(item.issuer || ''),
+          date: String(item.date || ''),
+          category: String(item.category || 'Achievement'),
+          summary: String(item.summary || ''),
+          details: String(item.details || ''),
+          highlights: ensureStringArray(item.highlights),
+          skills: ensureStringArray(item.skills),
+          certificateUrl: item.certificateUrl ? String(item.certificateUrl) : '',
+          image: item.image ? String(item.image) : '',
+          galleryImages: ensureStringArray(item.galleryImages),
+          accent: String(item.accent || '#4ADE80'),
+        }))
+    : [];
+
+const sanitizeCertificates = (items: unknown): CertificateData[] =>
+  Array.isArray(items)
+    ? items
+        .filter((item): item is Record<string, any> => Boolean(item && typeof item === 'object'))
+        .map((item, idx) => ({
+          id: String(item.id || `certificate-${idx + 1}`),
+          number: String(item.number || String(idx + 1).padStart(2, '0')),
+          title: String(item.title || 'Untitled Certificate'),
+          issuer: String(item.issuer || ''),
+          date: String(item.date || ''),
+          category: String(item.category || 'Certificate'),
+          summary: String(item.summary || ''),
+          details: String(item.details || ''),
+          highlights: ensureStringArray(item.highlights),
+          skills: ensureStringArray(item.skills),
+          certificateUrl: item.certificateUrl ? String(item.certificateUrl) : '',
+          image: item.image ? String(item.image) : '',
+          accent: String(item.accent || '#38BDF8'),
+        }))
+    : [];
+
+const sanitizeEducation = (items: unknown): EducationData[] =>
+  Array.isArray(items)
+    ? items
+        .filter((item): item is Record<string, any> => Boolean(item && typeof item === 'object'))
+        .map((item, idx) => ({
+          id: String(item.id || `education-${idx + 1}`),
+          number: String(item.number || String(idx + 1).padStart(2, '0')),
+          college: String(item.college || ''),
+          degree: String(item.degree || ''),
+          branch: String(item.branch || ''),
+          year: String(item.year || ''),
+          score: String(item.score || ''),
+          logo: item.logo ? String(item.logo) : '',
+          accent: String(item.accent || '#F59E0B'),
+        }))
+    : [];
+
+export function sanitizePortfolioContent(
+  raw: any,
+  options: { fallbackOnEmpty?: boolean } = { fallbackOnEmpty: true }
+): PortfolioContent {
+  const { fallbackOnEmpty = true } = options;
+
+  const projects = sanitizeProjects(raw?.projects);
+  const achievements = sanitizeAchievements(raw?.achievements);
+  const certificates = sanitizeCertificates(raw?.certificates);
+  const education = sanitizeEducation(raw?.education);
+  const blogs = Array.isArray(raw?.blogs) ? (raw.blogs as BlogData[]) : BLOGS;
+
+  const pickList = <T,>(list: T[], fallbackList: T[]): T[] => {
+    if (!Array.isArray(list)) return fallbackList;
+    if (fallbackOnEmpty && list.length === 0) return fallbackList;
+    return list;
+  };
+
+  const rawProfile = raw?.profile && typeof raw.profile === 'object' ? raw.profile : {};
+
+  return {
+    projects: Array.isArray(raw?.projects) ? pickList(projects, PROJECTS) : PROJECTS,
+    achievements: Array.isArray(raw?.achievements) ? pickList(achievements, ACHIEVEMENTS) : ACHIEVEMENTS,
+    certificates: Array.isArray(raw?.certificates) ? pickList(certificates, CERTIFICATES) : CERTIFICATES,
+    blogs: pickList(blogs, BLOGS),
+    education: Array.isArray(raw?.education) ? pickList(education, EDUCATION) : EDUCATION,
+    profile: {
+      githubUrl: String(rawProfile.githubUrl || fallbackContent.profile.githubUrl),
+      githubImage: String(rawProfile.githubImage || fallbackContent.profile.githubImage),
+      linkedinUrl: String(rawProfile.linkedinUrl || fallbackContent.profile.linkedinUrl),
+      linkedinImage: String(rawProfile.linkedinImage || fallbackContent.profile.linkedinImage),
+      email: String(rawProfile.email || fallbackContent.profile.email),
+      phone: String(rawProfile.phone || fallbackContent.profile.phone),
+    },
+  };
+}
+
+export class NonJsonApiError extends Error {
+  constructor(message = 'API endpoint did not return JSON') {
+    super(message);
+    this.name = 'NonJsonApiError';
+  }
+}
 
 export const getAdminToken = () => {
   if (typeof window === 'undefined') return '';
@@ -82,19 +220,25 @@ export async function loginAdmin(username: string, password: string) {
   return data.token;
 }
 
-export async function getPortfolioContent(): Promise<PortfolioContent> {
-  const response = await fetch(`${API_BASE}/api/content`);
-  if (!response.ok) throw new Error('Content request failed');
+export async function getPortfolioContent(options: { fallbackOnEmpty?: boolean; timeoutMs?: number } = {}): Promise<PortfolioContent> {
+  const { fallbackOnEmpty = true, timeoutMs = 12000 } = options;
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
 
-  const content = await response.json();
-  return {
-    projects: Array.isArray(content.projects) ? content.projects : PROJECTS,
-    achievements: Array.isArray(content.achievements) ? content.achievements : ACHIEVEMENTS,
-    certificates: Array.isArray(content.certificates) ? content.certificates : CERTIFICATES,
-    blogs: Array.isArray(content.blogs) ? content.blogs : BLOGS,
-    education: Array.isArray(content.education) ? content.education : EDUCATION,
-    profile: content.profile || fallbackContent.profile,
-  };
+  try {
+    const response = await fetch(`${API_BASE}/api/content`, { signal: controller.signal });
+    if (!response.ok) throw new Error('Content request failed');
+
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      throw new NonJsonApiError();
+    }
+
+    const content = await response.json();
+    return sanitizePortfolioContent(content, { fallbackOnEmpty });
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 
 export async function createContent(type: 'projects' | 'achievements' | 'certificates' | 'blogs' | 'education', formData: FormData) {

@@ -4,14 +4,14 @@ import { GraduationCap } from 'lucide-react';
 
 const EducationSection = () => {
   const { content } = useContent();
-  const education = content.education;
+  const education = content.education || [];
 
   return (
     <section
       id="education"
       className="relative z-10 w-full bg-[#0C0C0C] px-4 sm:px-6 md:px-10 py-20 sm:py-24 md:py-32"
     >
-      <FadeIn y={40}>
+      <FadeIn y={28}>
         <div className="mb-16 sm:mb-20 md:mb-28 flex flex-col items-center gap-4">
           <span className="text-[10px] uppercase tracking-[0.35em] text-[#D7E2EA]/25 font-medium">
             Academic Background
@@ -35,7 +35,7 @@ const EducationSection = () => {
       <div className="mx-auto max-w-[900px]">
         <div className="flex flex-col gap-6 sm:gap-8">
           {education.map((item, i) => (
-            <FadeIn key={item.id} delay={i * 0.15} y={30}>
+            <FadeIn key={item.id} delay={Math.min(i * 0.08, 0.24)} y={24}>
               <article className="flex flex-col sm:flex-row overflow-hidden rounded-2xl border border-white/[0.06] bg-[#121212] transition-transform duration-300 hover:-translate-y-1 hover:border-white/[0.15]">
                 <div className="flex h-[180px] sm:h-auto sm:w-[220px] items-center justify-center border-b sm:border-b-0 sm:border-r border-white/[0.06] bg-[#0A0A0A] p-6 shrink-0">
                   {item.logo ? (

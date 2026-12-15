@@ -1,7 +1,13 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { getPortfolioContent, fallbackContent, PortfolioContent } from './api';
+import {
+  getPortfolioContent,
+  fallbackContent,
+  PortfolioContent,
+  NonJsonApiError,
+  sanitizePortfolioContent,
+} from './api';
 
-const CACHE_KEY = 'portfolio_content_cache_v2';
+const CACHE_KEY = 'portfolio_content_cache_v3';
 
 interface ContentContextValue {
   content: PortfolioContent;
@@ -14,37 +20,32 @@ const getInitialContent = (): PortfolioContent => {
     const raw = window.localStorage.getItem(CACHE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (
-        parsed &&
-        Array.isArray(parsed.achievements) &&
-        parsed.achievements.length >= 2 &&
-        parsed.profile?.githubImage &&
-        parsed.profile?.linkedinImage
-      ) {
-        return parsed;
-      }
+      return sanitizePortfolioContent(parsed, { fallbackOnEmpty: true });
     }
   } catch {
-    // ignore
+    // ignore corrupted localStorage data
   }
   return fallbackContent;
 };
 
 const ContentContext = createContext<ContentContextValue>({
   content: fallbackContent,
-  loading: false,
+  loading: true,
 });
 
 /**
  * Fetch with automatic retry/backoff for Render cold-start delays (~50s).
- * Tries up to 5 times before giving up and keeping current content.
+ * Stops immediately if the endpoint returns HTML instead of JSON.
  */
 async function fetchWithRetry(maxAttempts = 5, baseDelayMs = 2000): Promise<PortfolioContent | null> {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      const content = await getPortfolioContent();
+      const content = await getPortfolioContent({ fallbackOnEmpty: true, timeoutMs: 12000 });
       return content;
-    } catch {
+    } catch (error) {
+      if (error instanceof NonJsonApiError) {
+        return null;
+      }
       if (attempt === maxAttempts) return null;
       await new Promise((r) => setTimeout(r, baseDelayMs * attempt));
     }
@@ -54,24 +55,27 @@ async function fetchWithRetry(maxAttempts = 5, baseDelayMs = 2000): Promise<Port
 
 export const ContentProvider = ({ children }: { children: ReactNode }) => {
   const [content, setContent] = useState<PortfolioContent>(getInitialContent);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
 
-    fetchWithRetry().then((data) => {
-      if (!cancelled && data) {
-        setContent(data);
-        try {
-          window.localStorage.setItem(CACHE_KEY, JSON.stringify(data));
-        } catch {
-          // ignore localStorage quota errors
+    fetchWithRetry()
+      .then((data) => {
+        if (!cancelled && data) {
+          setContent(data);
+          try {
+            window.localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+          } catch {
+            // ignore localStorage quota errors
+          }
         }
-      }
-      if (!cancelled) {
-        setLoading(false);
-      }
-    });
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      });
 
     return () => {
       cancelled = true;

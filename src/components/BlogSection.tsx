@@ -1,22 +1,17 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import FadeIn from './FadeIn';
-import { BLOGS } from '../data/blogs';
-import { getPortfolioContent } from '../lib/api';
+import { useContent } from '../lib/ContentContext';
 
 const BlogSection = () => {
-  const [blogs, setBlogs] = useState<typeof BLOGS>([]);
-
-  useEffect(() => {
-    getPortfolioContent().then((content) => setBlogs(content.blogs));
-  }, []);
+  const { content } = useContent();
+  const blogs = content.blogs || [];
 
   return (
     <section
       id="blog"
       className="relative z-10 w-full min-h-screen bg-[#111111] px-4 sm:px-6 md:px-10 pt-16 sm:pt-20 md:pt-24 pb-40"
     >
-      <FadeIn y={40}>
+      <FadeIn y={28}>
         <div className="mb-16 sm:mb-20 md:mb-28 flex flex-col items-center gap-4">
           <span className="text-[10px] uppercase tracking-[0.35em] text-[#D7E2EA]/25 font-medium">
             Notes & Ideas
@@ -40,7 +35,7 @@ const BlogSection = () => {
       <div className="mx-auto max-w-[1400px]">
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
           {blogs.map((blog, i) => (
-            <FadeIn key={blog.id} delay={i * 0.1} y={30}>
+            <FadeIn key={blog.id} delay={Math.min(i * 0.06, 0.24)} y={24}>
               <article className="flex h-full min-h-[430px] flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-[#1A1A1A] transition-transform duration-300 hover:-translate-y-2">
                 <div
                   className="flex min-h-[190px] flex-col justify-between bg-[#0C0C0C] p-6"
@@ -72,7 +67,7 @@ const BlogSection = () => {
                   </p>
 
                   <div className="mb-8 flex flex-wrap gap-2">
-                    {blog.tags.map((tag) => (
+                    {(blog.tags || []).map((tag) => (
                       <span
                         key={tag}
                         className="rounded-md border border-white/10 bg-white/[0.02] px-3 py-1.5 text-[10px] font-medium tracking-wide text-white/60"

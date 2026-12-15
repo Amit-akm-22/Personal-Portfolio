@@ -1,12 +1,14 @@
 import { Link, useParams } from 'react-router-dom';
 import FadeIn from '../components/FadeIn';
 import { useContent } from '../lib/ContentContext';
+import { normalizeExternalUrl } from '../lib/api';
 
 const CertificateDetailsPage = () => {
   const { id } = useParams<{ id: string }>();
   const { content, loading } = useContent();
-  const certificates = content.certificates;
+  const certificates = content.certificates || [];
   const certificate = certificates.find((item) => item.id === id);
+  const certificateHref = certificate ? normalizeExternalUrl(certificate.certificateUrl) : '';
 
   if (!certificate && loading) {
     return <main className="flex min-h-screen items-center justify-center bg-[#0C0C0C] text-white">Loading...</main>;
@@ -39,7 +41,7 @@ const CertificateDetailsPage = () => {
       <div className="mx-auto mt-10 max-w-7xl px-6 md:mt-16 md:px-10">
         <div className="flex flex-col gap-12 lg:flex-row lg:gap-20">
           <div className="w-full lg:w-[55%]">
-            <FadeIn y={20}>
+            <FadeIn immediate y={20}>
               <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl border border-white/5 bg-black p-4 sm:p-6">
                 {certificate.image ? (
                   <img
@@ -71,7 +73,7 @@ const CertificateDetailsPage = () => {
           </div>
 
           <div className="flex w-full flex-col justify-center lg:w-[45%]">
-            <FadeIn delay={0.3} y={20} className="flex flex-col gap-6">
+            <FadeIn immediate delay={0.15} y={20} className="flex flex-col gap-6">
               <div>
                 <span className="mb-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#D7E2EA]/50">
                   <span className="text-sm text-white">★</span> Certificate
@@ -101,14 +103,14 @@ const CertificateDetailsPage = () => {
                   {certificate.details || certificate.summary}
                 </p>
 
-                {certificate.highlights.length > 0 && (
+                {(certificate.highlights || []).length > 0 && (
                   <div className="mt-8">
                     <h2 className="mb-5 text-sm font-bold uppercase tracking-[0.25em] text-white/45">
                       Highlights
                     </h2>
                     <ul className="space-y-4">
-                      {certificate.highlights.map((highlight) => (
-                        <li key={highlight} className="flex gap-4 text-sm leading-relaxed text-white/65">
+                      {(certificate.highlights || []).map((highlight, index) => (
+                        <li key={`${highlight}-${index}`} className="flex gap-4 text-sm leading-relaxed text-white/65">
                           <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/50" />
                           <span>{highlight}</span>
                         </li>
@@ -119,7 +121,7 @@ const CertificateDetailsPage = () => {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {certificate.skills.map((skill) => (
+                {(certificate.skills || []).map((skill) => (
                   <span
                     key={skill}
                     className="rounded-full border border-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/60"
@@ -129,10 +131,10 @@ const CertificateDetailsPage = () => {
                 ))}
               </div>
 
-              {certificate.certificateUrl && (
+              {certificateHref && (
                 <div className="mt-8">
                   <a
-                    href={certificate.certificateUrl}
+                    href={certificateHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center rounded-lg bg-[#1E3A8A] px-8 py-4 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#1E40AF]"

@@ -3,18 +3,25 @@ import { useParams, Link } from 'react-router-dom';
 import FadeIn from '../components/FadeIn';
 import { useContent } from '../lib/ContentContext';
 import { normalizeTechTags } from '../lib/tech';
+import { normalizeExternalUrl } from '../lib/api';
 
 const ProjectDetailsPage = () => {
   const { id } = useParams<{ id: string }>();
   const { content, loading } = useContent();
-  const projects = content.projects;
+  const projects = content.projects || [];
   const project = projects.find((p) => p.id === id);
 
   const [activeImage, setActiveImage] = useState(0);
+
+  useEffect(() => {
+    setActiveImage(0);
+  }, [id]);
+
   const galleryImages = project
     ? Array.from(new Set([project.heroImage, ...(project.galleryImages || [])].filter(Boolean)))
     : [];
   const techTags = project ? normalizeTechTags(project.tech) : [];
+  const liveHref = project ? normalizeExternalUrl(project.liveUrl) : '';
 
   if (!project && loading) {
     return <div className="min-h-screen bg-[#0C0C0C] text-white flex items-center justify-center">Loading...</div>;
@@ -58,14 +65,17 @@ const ProjectDetailsPage = () => {
           
           {/* Left Column: Image Gallery */}
           <div className="w-full lg:w-[55%] flex flex-col gap-4">
-            <FadeIn y={20}>
+            <FadeIn immediate y={20}>
               <div className="relative w-full aspect-video bg-[#111] rounded-2xl overflow-hidden border border-white/5">
                 <img
                   src={galleryImages[activeImage] || project.heroImage}
                   alt={`${project.name} preview`}
                   className="w-full h-full object-contain bg-black"
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = `https://placehold.co/1200x800/111111/333?text=${project.name}`;
+                    const img = e.currentTarget;
+                    if (img.dataset.fallbackApplied) return;
+                    img.dataset.fallbackApplied = '1';
+                    img.src = `https://placehold.co/1200x800/111111/666?text=${encodeURIComponent(project.name)}`;
                   }}
                 />
 
@@ -95,7 +105,7 @@ const ProjectDetailsPage = () => {
             </FadeIn>
 
             {galleryImages.length > 0 && (
-              <FadeIn delay={0.2} y={20}>
+              <FadeIn immediate delay={0.1} y={20}>
                 <div className="flex gap-4 overflow-x-auto pb-2 custom-scrollbar">
                   {galleryImages.map((img, idx) => (
                   <button
@@ -122,7 +132,7 @@ const ProjectDetailsPage = () => {
 
           {/* Right Column: Project Info */}
           <div className="w-full lg:w-[45%] flex flex-col justify-center">
-            <FadeIn delay={0.3} y={20} className="flex flex-col gap-6">
+            <FadeIn immediate delay={0.15} y={20} className="flex flex-col gap-6">
               
               <div>
                 <span className="text-[10px] uppercase tracking-[0.2em] text-[#D7E2EA]/50 font-bold flex items-center gap-2 mb-4">
@@ -157,16 +167,18 @@ const ProjectDetailsPage = () => {
                 </p>
               </div>
 
-              <div className="mt-10">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex justify-center items-center gap-3 bg-[#1E3A8A] text-white rounded-lg py-4 px-8 text-sm font-bold uppercase tracking-wider transition-colors hover:bg-[#1E40AF]"
-                >
-                  ↗ Live Preview
-                </a>
-              </div>
+              {liveHref && (
+                <div className="mt-10">
+                  <a
+                    href={liveHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex justify-center items-center gap-3 bg-[#1E3A8A] text-white rounded-lg py-4 px-8 text-sm font-bold uppercase tracking-wider transition-colors hover:bg-[#1E40AF]"
+                  >
+                    ↗ Live Preview
+                  </a>
+                </div>
+              )}
             </FadeIn>
           </div>
 

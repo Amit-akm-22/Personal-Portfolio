@@ -2,16 +2,18 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import FadeIn from '../components/FadeIn';
 import { useContent } from '../lib/ContentContext';
+import { normalizeExternalUrl } from '../lib/api';
 
 const AchievementDetailsPage = () => {
   const { id } = useParams<{ id: string }>();
   const { content, loading } = useContent();
-  const achievements = content.achievements;
+  const achievements = content.achievements || [];
   const achievement = achievements.find((item) => item.id === id);
   const [activeImage, setActiveImage] = useState(0);
   const galleryImages = achievement
     ? Array.from(new Set([achievement.image, ...(achievement.galleryImages || [])].filter(Boolean)))
     : [];
+  const referenceHref = achievement ? normalizeExternalUrl(achievement.certificateUrl) : '';
 
   useEffect(() => {
     setActiveImage(0);
@@ -56,7 +58,7 @@ const AchievementDetailsPage = () => {
       <div className="mx-auto mt-10 max-w-7xl px-6 md:mt-16 md:px-10">
         <div className="flex flex-col gap-12 lg:flex-row lg:gap-20">
           <div className="flex w-full flex-col gap-4 lg:w-[55%]">
-            <FadeIn y={20}>
+            <FadeIn immediate y={20}>
               <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl border border-white/5 bg-black p-4 sm:p-6">
                 {galleryImages.length > 0 ? (
                   <img
@@ -106,7 +108,7 @@ const AchievementDetailsPage = () => {
             </FadeIn>
 
             {galleryImages.length > 0 && (
-              <FadeIn delay={0.2} y={20}>
+              <FadeIn immediate delay={0.1} y={20}>
                 <div className="custom-scrollbar flex gap-4 overflow-x-auto pb-2">
                   {galleryImages.map((img, index) => (
                     <button
@@ -126,7 +128,7 @@ const AchievementDetailsPage = () => {
           </div>
 
           <div className="flex w-full flex-col justify-center lg:w-[45%]">
-            <FadeIn delay={0.3} y={20} className="flex flex-col gap-6">
+            <FadeIn immediate delay={0.15} y={20} className="flex flex-col gap-6">
               <div>
                 <span className="mb-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#D7E2EA]/50">
                   <span className="text-sm text-white">★</span> Achievement
@@ -156,14 +158,14 @@ const AchievementDetailsPage = () => {
                   {achievement.details || achievement.summary}
                 </p>
 
-                {achievement.highlights.length > 0 && (
+                {(achievement.highlights || []).length > 0 && (
                   <div className="mt-8">
                     <h2 className="mb-5 text-sm font-bold uppercase tracking-[0.25em] text-white/45">
                       Highlights
                     </h2>
                     <ul className="space-y-4">
-                      {achievement.highlights.map((highlight) => (
-                        <li key={highlight} className="flex gap-4 text-sm leading-relaxed text-white/65">
+                      {(achievement.highlights || []).map((highlight, index) => (
+                        <li key={`${highlight}-${index}`} className="flex gap-4 text-sm leading-relaxed text-white/65">
                           <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/50" />
                           <span>{highlight}</span>
                         </li>
@@ -174,7 +176,7 @@ const AchievementDetailsPage = () => {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {achievement.skills.map((skill) => (
+                {(achievement.skills || []).map((skill) => (
                   <span
                     key={skill}
                     className="rounded-full border border-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/60"
@@ -184,10 +186,10 @@ const AchievementDetailsPage = () => {
                 ))}
               </div>
 
-              {achievement.certificateUrl && (
+              {referenceHref && (
                 <div className="mt-8">
                   <a
-                    href={achievement.certificateUrl}
+                    href={referenceHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center rounded-lg bg-[#1E3A8A] px-8 py-4 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#1E40AF]"

@@ -14,41 +14,50 @@ const NAV_LINKS = [
 const HeroSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [muted, setMuted] = useState(false);
+  const userChangedMuteRef = useRef(false);
+  const [muted, setMuted] = useState(true);
   const [showSoundHint, setShowSoundHint] = useState(true);
-  const [needsPlaybackConsent, setNeedsPlaybackConsent] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Auto-hide "Tap for sound" hint after 5 seconds
+  // Auto-hide "Tap for sound" hint after 6 seconds
   useEffect(() => {
-    const t = setTimeout(() => setShowSoundHint(false), 5000);
-    return () => clearTimeout(t);
+    const t = window.setTimeout(() => setShowSoundHint(false), 6000);
+    return () => window.clearTimeout(t);
   }, []);
 
-  const playUnmuted = async () => {
+  // Attempt unmuted autoplay first; if blocked by browser policy, play muted immediately so hero is never frozen/black.
+  useEffect(() => {
     const video = videoRef.current;
-    if (!video) return false;
+    if (!video) return;
 
-    video.muted = false;
-    setMuted(false);
+    let cancelled = false;
 
-    try {
-      await video.play();
-      setShowSoundHint(false);
-      setNeedsPlaybackConsent(false);
-      return true;
-    } catch {
-      setShowSoundHint(true);
-      setNeedsPlaybackConsent(true);
-      return false;
-    }
-  };
+    const startPlayback = async () => {
+      video.muted = false;
+      try {
+        await video.play();
+        if (!cancelled) {
+          setMuted(false);
+          setShowSoundHint(false);
+        }
+      } catch {
+        video.muted = true;
+        if (!cancelled) {
+          setMuted(true);
+          setShowSoundHint(true);
+        }
+        await video.play().catch(() => undefined);
+      }
+    };
 
-  useEffect(() => {
-    playUnmuted();
+    startPlayback();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  // Pause video when scrolling past hero, resume when hero is visible again.
+  // Pause video when scrolled past hero, resume cleanly when hero returns into view without resetting mute or forcing re-renders.
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -59,12 +68,18 @@ const HeroSection = () => {
         if (!video) return;
 
         if (entry.isIntersecting) {
-          playUnmuted();
-        } else {
+          if (video.paused) {
+            video.play().catch(() => {
+              video.muted = true;
+              setMuted(true);
+              video.play().catch(() => undefined);
+            });
+          }
+        } else if (!video.paused) {
           video.pause();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 }
     );
     observer.observe(section);
     return () => observer.disconnect();
@@ -77,12 +92,11 @@ const HeroSection = () => {
       if (!video) return;
 
       if (document.hidden) {
-        video.pause();
+        if (!video.paused) video.pause();
       } else {
-        // Resume play if the hero section is still somewhat visible
         const sectionBottom = sectionRef.current?.getBoundingClientRect().bottom ?? 0;
-        if (sectionBottom > 0) {
-          playUnmuted();
+        if (sectionBottom > 0 && video.paused) {
+          video.play().catch(() => undefined);
         }
       }
     };
@@ -93,49 +107,24 @@ const HeroSection = () => {
     };
   }, []);
 
-  // Snap-scroll: one wheel tick / keypress while at top → jump to About
+  // Close mobile menu on Escape
   useEffect(() => {
-    let fired = false;
-
-    const goToAbout = () => {
-      if (fired) return;
-      fired = true;
-      const about = document.getElementById('about');
-      if (about) about.scrollIntoView({ behavior: 'auto', block: 'start' });
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
     };
-
-    const onWheel = (e: WheelEvent) => {
-      if (fired) return;
-      if (e.deltaY <= 0) return;
-      if (window.scrollY > 50) return;
-      e.preventDefault();
-      goToAbout();
-    };
-
-    const onKey = (e: KeyboardEvent) => {
-      if (fired) return;
-      if (window.scrollY > 50) return;
-      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
-        e.preventDefault();
-        goToAbout();
-      }
-    };
-
-    window.addEventListener('wheel', onWheel, { passive: false });
-    window.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('keydown', onKey);
-    };
-  }, []);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
 
   const toggleMute = () => {
     const v = videoRef.current;
     if (!v) return;
-    v.muted = !v.muted;
-    setMuted(v.muted);
+    userChangedMuteRef.current = true;
+    const nextMuted = !v.muted;
+    v.muted = nextMuted;
+    setMuted(nextMuted);
     setShowSoundHint(false);
-    setNeedsPlaybackConsent(false);
     const sectionBottom = sectionRef.current?.getBoundingClientRect().bottom ?? 0;
     if (v.paused && sectionBottom > 0) {
       v.play().catch(() => undefined);
@@ -143,7 +132,10 @@ const HeroSection = () => {
   };
 
   return (
-    <section ref={sectionRef} className="relative h-screen w-full overflow-hidden bg-black">
+    <section
+      ref={sectionRef}
+      className="relative h-screen min-h-[600px] w-full overflow-hidden bg-gradient-to-br from-[#0d0f14] via-[#0b0b0e] to-black"
+    >
       {/* Video background */}
       <video
         ref={videoRef}
@@ -152,33 +144,22 @@ const HeroSection = () => {
         loop
         playsInline
         preload="auto"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
       >
         <source src="/amit1.mp4" type="video/mp4" />
       </video>
 
       {/* Cinematic gradient overlays */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-black/40" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70" />
-
-      {needsPlaybackConsent && (
-        <button
-          onClick={playUnmuted}
-          className="absolute inset-0 z-20 grid place-items-center bg-black/20 text-white backdrop-blur-[1px] transition hover:bg-black/10"
-          aria-label="Start video with sound"
-        >
-          <span className="rounded-full border border-white/20 bg-white/10 px-7 py-3 text-xs font-bold uppercase tracking-[0.24em] shadow-[0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-md transition hover:bg-white/20">
-            Enter
-          </span>
-        </button>
-      )}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-black/40" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70" />
 
       {/* Content layer */}
       <div className="relative z-10 flex h-full flex-col">
         {/* Top bar */}
-        <FadeIn delay={0} y={-20} className="relative">
+        <FadeIn immediate delay={0} y={-16} className="relative z-30">
           <div className="relative flex items-center justify-between px-6 pt-6 md:px-10 md:pt-8">
             <button
+              type="button"
               onClick={() => setMobileMenuOpen((open) => !open)}
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.22em] text-white backdrop-blur-md transition hover:bg-white/20 md:hidden"
               aria-expanded={mobileMenuOpen}
@@ -224,7 +205,7 @@ const HeroSection = () => {
             {mobileMenuOpen && (
               <div
                 id="mobile-hero-menu"
-                className="absolute left-6 right-6 top-[calc(100%+0.9rem)] z-30 overflow-hidden rounded-2xl border border-white/15 bg-black/40 shadow-[0_24px_70px_rgba(0,0,0,0.45)] md:hidden"
+                className="absolute left-6 right-6 top-[calc(100%+0.9rem)] z-40 overflow-hidden rounded-2xl border border-white/15 bg-black/85 shadow-[0_24px_70px_rgba(0,0,0,0.6)] backdrop-blur-xl md:hidden"
               >
                 <div className="grid divide-y divide-white/10">
                   {NAV_LINKS.map((link) =>
@@ -233,7 +214,7 @@ const HeroSection = () => {
                         key={link.label}
                         href={link.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="px-5 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white/78 transition hover:bg-white/10 hover:text-white"
+                        className="px-5 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white/85 transition hover:bg-white/10 hover:text-white"
                       >
                         {link.label}
                       </a>
@@ -242,7 +223,7 @@ const HeroSection = () => {
                         key={link.label}
                         to={link.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="px-5 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white/78 transition hover:bg-white/10 hover:text-white"
+                        className="px-5 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white/85 transition hover:bg-white/10 hover:text-white"
                       >
                         {link.label}
                       </Link>
@@ -254,16 +235,10 @@ const HeroSection = () => {
           </div>
         </FadeIn>
 
-        {/* Middle-left: PORTFOLIO + Name + Subtitle */}
+        {/* Middle-left: Name + Subtitle */}
         <div className="flex flex-1 items-center">
           <div className="w-full max-w-7xl px-6 md:px-10">
-            <FadeIn delay={0.3} y={20}>
-              <p className="mb-4 text-[10px] sm:text-xs font-medium uppercase tracking-[0.35em] text-white/60">
-
-              </p>
-            </FadeIn>
-
-            <FadeIn delay={0.5} y={40}>
+            <FadeIn immediate delay={0.1} y={24}>
               <h1
                 className="font-black uppercase leading-[0.88] tracking-tight text-white"
                 style={{ fontSize: 'clamp(3rem, 12vw, 10.5rem)' }}
@@ -272,7 +247,7 @@ const HeroSection = () => {
               </h1>
             </FadeIn>
 
-            <FadeIn delay={0.85} y={20}>
+            <FadeIn immediate delay={0.2} y={16}>
               <p className="mt-5 md:mt-7 text-[10px] sm:text-xs md:text-sm font-medium uppercase tracking-[0.3em] text-white/75">
                 Developer
               </p>
@@ -283,7 +258,7 @@ const HeroSection = () => {
         {/* Bottom bar */}
         <div className="flex items-end justify-between px-6 md:px-10 pb-7 sm:pb-10 md:pb-12">
           {/* Scroll indicator */}
-          <FadeIn delay={1.1} y={20}>
+          <FadeIn immediate delay={0.25} y={16}>
             <a href="#about" aria-label="Scroll to next section" className="group flex flex-col items-center gap-3">
               <span className="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.35em] text-white/70 transition group-hover:text-white">
                 Scroll
@@ -298,17 +273,20 @@ const HeroSection = () => {
           </FadeIn>
 
           {/* Mute toggle + Sound hint */}
-          <FadeIn delay={1.1} y={20}>
+          <FadeIn immediate delay={0.25} y={16}>
             <div className="flex items-center gap-3">
-              {showSoundHint && (
-                <span
-                  className="hidden sm:inline text-[10px] font-medium uppercase tracking-[0.25em] text-white/80"
+              {muted && showSoundHint && (
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  className="hidden sm:inline text-[10px] font-medium uppercase tracking-[0.25em] text-white/80 transition hover:text-white"
                   style={{ animation: 'pulseFade 2s ease-in-out infinite' }}
                 >
                   Tap for sound
-                </span>
+                </button>
               )}
               <button
+                type="button"
                 onClick={toggleMute}
                 aria-label={muted ? 'Unmute video' : 'Mute video'}
                 className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20 hover:scale-110"

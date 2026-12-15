@@ -31,7 +31,7 @@ if (!MONGODB_URI) {
 }
 
 try {
-  await mongoose.connect(MONGODB_URI, { dbName: 'portfolio', serverSelectionTimeoutMS: 5000 });
+  await mongoose.connect(MONGODB_URI, { dbName: 'portfolio', serverSelectionTimeoutMS: 10000 });
   console.log('✅ Connected to MongoDB Atlas');
 } catch (error) {
   console.error('\n❌ MongoDB Connection Failed!');
@@ -91,6 +91,8 @@ app.use(
   cors({
     origin: [
       'http://localhost:5173',
+      'http://127.0.0.1:5173',
+      'http://localhost:4173',
       'https://amitmanmode.me',
       'https://www.amitmanmode.me',
       /\.onrender\.com$/,
@@ -164,7 +166,7 @@ const slugify = (value) =>
 
 const splitList = (value) =>
   String(value || '')
-    .split(',')
+    .split(/,(?!\d)/)
     .map((s) => s.trim())
     .filter(Boolean);
 

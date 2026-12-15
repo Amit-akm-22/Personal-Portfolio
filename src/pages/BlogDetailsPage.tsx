@@ -1,20 +1,12 @@
-import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import FadeIn from '../components/FadeIn';
-import { BLOGS } from '../data/blogs';
-import { getPortfolioContent } from '../lib/api';
+import { useContent } from '../lib/ContentContext';
 
 const BlogDetailsPage = () => {
   const { id } = useParams<{ id: string }>();
-  const [blogs, setBlogs] = useState<typeof BLOGS>([]);
-  const [loading, setLoading] = useState(true);
+  const { content, loading } = useContent();
+  const blogs = content.blogs || [];
   const blog = blogs.find((item) => item.id === id);
-
-  useEffect(() => {
-    getPortfolioContent()
-      .then((content) => setBlogs(content.blogs))
-      .finally(() => setLoading(false));
-  }, []);
 
   if (!blog && loading) {
     return <main className="flex min-h-screen items-center justify-center bg-[#0C0C0C] text-white">Loading...</main>;
@@ -45,7 +37,7 @@ const BlogDetailsPage = () => {
       </nav>
 
       <article className="mx-auto mt-8 max-w-4xl px-6 md:mt-16 md:px-10">
-        <FadeIn y={20}>
+        <FadeIn immediate y={20}>
           <header
             className="mb-12 rounded-2xl border border-white/[0.06] bg-[#151515] p-7 sm:p-10"
             style={{
@@ -73,7 +65,7 @@ const BlogDetailsPage = () => {
           </header>
         </FadeIn>
 
-        <FadeIn delay={0.15} y={20}>
+        <FadeIn immediate delay={0.1} y={20}>
           <div className="mb-12 flex flex-wrap gap-2">
             {blog.tags.map((tag) => (
               <span
