@@ -2,8 +2,7 @@ import FadeIn from './FadeIn';
 import ContactButton from './ContactButton';
 
 const ABOUT_TEXT =
-  'Third-year B.Tech Computer Science student passionate about software development, problem solving, and building impactful digital experiences. Skilled in Data Structures, Algorithms, Object-Oriented Programming, and C++, with hands-on experience in developing user-focused applications and exploring scalable system design. Enthusiastic about creating clean, efficient, and intuitive solutions while collaborating with teams to turn ideas into real-world projects.';
-
+  "Third-year B.Tech Computer Science student passionate about Artificial Intelligence, Machine Learning, Deep Learning, and software development. With hands-on experience in Full-Stack Development and AI technologies, including Python, Natural Language Processing (NLP), LangChain, LangGraph, and Retrieval-Augmented Generation (RAG), I enjoy building intelligent AI-powered applications and scalable digital solutions. Always eager to explore emerging technologies, solve real-world problems, and turn innovative ideas into impactful products."
 const iconUrl = (path: string) =>
   `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${path}`;
 
