@@ -51,6 +51,7 @@ const Achievement = mongoose.model('Achievement', itemSchema, 'achievements');
 const Certificate = mongoose.model('Certificate', itemSchema, 'certificates');
 const Blog        = mongoose.model('Blog',        itemSchema, 'blogs');
 const Education   = mongoose.model('Education',   itemSchema, 'educations');
+const Experience  = mongoose.model('Experience',  itemSchema, 'experiences');
 const Profile     = mongoose.model('Profile',     itemSchema, 'profile');
 
 const COLLECTION_MAP = {
@@ -59,6 +60,7 @@ const COLLECTION_MAP = {
   certificates: Certificate,
   blogs:        Blog,
   education:    Education,
+  experience:   Experience,
 };
 
 // ─── Express Setup ────────────────────────────────────────────────────────────
@@ -314,6 +316,30 @@ const buildEducation = (body, file, existing = {}, count = 0) => {
   };
 };
 
+const splitLines = (value) =>
+  String(value || '')
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^[•\-*]\s*/, '').trim())
+    .filter(Boolean);
+
+const buildExperience = (body, file, existing = {}, count = 0) => {
+  const company = body.company || existing.company || 'Untitled Company';
+  const role = body.role || existing.role || 'Role';
+  const highlights = splitLines(body.highlights);
+  return {
+    ...existing,
+    id: existing.id || slugify(body.id || `${company}-${role}`),
+    number: existing.number || String(count + 1).padStart(2, '0'),
+    company,
+    role,
+    duration: body.duration || existing.duration || '',
+    location: body.location || existing.location || '',
+    highlights: highlights.length ? highlights : existing.highlights || [],
+    logo: uploadUrl(file) || existing.logo || '',
+    accent: body.accent || existing.accent || '#3B82F6',
+  };
+};
+
 const buildBlog = (body, file, existing = {}, count = 0) => {
   const title = body.title || existing.title || 'Untitled Blog';
   const sectionHeadings = splitList(body.sectionHeadings);
@@ -361,16 +387,17 @@ app.post('/api/auth/logout', requireAdmin, (_req, res) => {
 // ─── Public Read Routes ───────────────────────────────────────────────────────
 app.get('/api/content', async (_req, res) => {
   try {
-    const [projects, achievements, certificates, blogs, education, profile] =
+    const [projects, achievements, certificates, blogs, education, experience, profile] =
       await Promise.all([
         readItems('projects'),
         readItems('achievements'),
         readItems('certificates'),
         readItems('blogs'),
         readItems('education'),
+        readItems('experience'),
         readProfile(),
       ]);
-    res.json({ projects, achievements, certificates, blogs, education, profile });
+    res.json({ projects, achievements, certificates, blogs, education, experience, profile });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Failed to load content' });
@@ -597,6 +624,34 @@ app.put('/api/education/:id', upload.single('logo'), async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Failed to update education' });
+  }
+});
+
+// ─── Experience ───────────────────────────────────────────────────────────────
+app.post('/api/experience', upload.single('logo'), async (req, res) => {
+  try {
+    const items = await readItems('experience');
+    const experience = buildExperience(req.body, req.file, {}, items.length);
+    items.unshift(experience);
+    await writeItems('experience', renumber(items));
+    res.status(201).json(experience);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Failed to create experience' });
+  }
+});
+
+app.put('/api/experience/:id', upload.single('logo'), async (req, res) => {
+  try {
+    const items = await readItems('experience');
+    const index = items.findIndex((item) => item.id === req.params.id);
+    if (index === -1) return res.status(404).json({ message: 'Experience not found' });
+    items[index] = buildExperience(req.body, req.file, items[index], index);
+    await writeItems('experience', renumber(items));
+    res.json(items[index]);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Failed to update experience' });
   }
 });
 

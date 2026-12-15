@@ -4,6 +4,7 @@ import FadeIn from './FadeIn';
 
 const NAV_LINKS = [
   { label: 'About', href: '/about' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '/projects' },
   { label: 'Education', href: '#education' },
   { label: 'Achievements', href: '/achievements' },
@@ -173,7 +174,7 @@ const HeroSection = () => {
               Menu
             </button>
 
-            <ul className="hidden items-center gap-12 md:flex">
+            <ul className="hidden items-center md:flex md:gap-7 lg:gap-11">
               {NAV_LINKS.map((link) => (
                 <li key={link.label}>
                   {link.href.startsWith('#') ? (

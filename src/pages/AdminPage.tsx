@@ -5,6 +5,7 @@ import {
   ArrowDown,
   ArrowUp,
   Briefcase,
+  Building2,
   Database,
   FileText,
   GraduationCap,
@@ -27,11 +28,12 @@ import {
 import { AuthError, clearAdminToken, createContent, deleteContent, getAdminToken, getPortfolioContent, loginAdmin, reorderContent, updateContent, updateProfile } from '../lib/api';
 import { normalizeTechTags } from '../lib/tech';
 
-type ContentType = 'projects' | 'achievements' | 'certificates' | 'education' | 'profile';
+type ContentType = 'projects' | 'achievements' | 'certificates' | 'education' | 'experience' | 'profile';
 type AdminItem = Record<string, any>;
 
 const sections = [
   { type: 'projects' as const, label: 'Projects', single: 'Project', icon: Briefcase },
+  { type: 'experience' as const, label: 'Experience', single: 'Experience', icon: Building2 },
   { type: 'achievements' as const, label: 'Achievements', single: 'Achievement', icon: Trophy },
   { type: 'certificates' as const, label: 'Certificates', single: 'Certificate', icon: Award },
   { type: 'education' as const, label: 'Education', single: 'Education', icon: GraduationCap },
@@ -43,10 +45,11 @@ const inputClass =
 const labelClass = 'text-[10px] font-bold uppercase tracking-[0.22em] text-white/45';
 
 const listValue = (value: unknown) => (Array.isArray(value) ? value.join(', ') : '');
+const linesValue = (value: unknown) => (Array.isArray(value) ? value.join('\n') : '');
 
-const getTitle = (item: AdminItem) => item.name || item.title || 'Untitled';
-const getSummary = (item: AdminItem) => item.description || item.summary || item.excerpt || 'No description added yet.';
-const getImage = (item: AdminItem) => item.heroImage || item.image || item.coverImage || item.galleryImages?.[0] || '';
+const getTitle = (item: AdminItem) => item.name || item.title || item.role || item.college || 'Untitled';
+const getSummary = (item: AdminItem) => item.description || item.summary || item.excerpt || item.company || item.college || 'No description added yet.';
+const getImage = (item: AdminItem) => item.heroImage || item.image || item.coverImage || item.logo || item.galleryImages?.[0] || '';
 const getTags = (item: AdminItem, type: ContentType) => {
   if (type === 'projects') return normalizeTechTags(item.tech);
   return item.skills || [];
@@ -135,6 +138,7 @@ const AdminPage = () => {
     achievements: [],
     certificates: [],
     education: [],
+    experience: [],
     profile: [],
   });
   const [query, setQuery] = useState('');
@@ -166,6 +170,7 @@ const AdminPage = () => {
         achievements: nextContent.achievements,
         certificates: nextContent.certificates,
         education: nextContent.education,
+        experience: nextContent.experience,
         profile: [],
       });
       setProfile(nextContent.profile);
@@ -212,6 +217,7 @@ const AdminPage = () => {
       achievements: [],
       certificates: [],
       education: [],
+      experience: [],
       profile: [],
     });
     setQuery('');
@@ -598,8 +604,8 @@ const AdminCard = ({
 
       <div className="p-5">
         <div className="mb-3 flex items-center justify-between gap-4">
-          <span className="text-[10px] font-black uppercase tracking-[0.22em] text-blue-300/70">{item.category || item.date || 'Entry'}</span>
-          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/30">{item.year || item.readTime || item.date}</span>
+          <span className="text-[10px] font-black uppercase tracking-[0.22em] text-blue-300/70">{item.category || item.location || item.date || 'Entry'}</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/30">{item.year || item.readTime || item.duration || item.date}</span>
         </div>
 
         <h2 className="line-clamp-2 min-h-[3.1rem] text-[1.15rem] font-black leading-tight text-white">{getTitle(item)}</h2>
@@ -651,7 +657,7 @@ const AdminCard = ({
               <Trash2 size={14} /> Delete
             </button>
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/25">{item.date || item.year}</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/25">{item.duration || item.date || item.year}</span>
         </div>
       </div>
     </article>
@@ -694,6 +700,7 @@ const EditorModal = ({
         {type === 'achievements' && <AchievementFields item={item} />}
         {type === 'certificates' && <CertificateFields item={item} />}
         {type === 'education' && <EducationFields item={item} />}
+        {type === 'experience' && <ExperienceFields item={item} />}
 
         <div className="mt-7 flex flex-wrap items-center justify-end gap-3 border-t border-white/[0.08] pt-5">
           <button
@@ -797,6 +804,26 @@ const EducationFields = ({ item }: { item?: AdminItem }) => (
     <Field label="Accent Color" name="accent" placeholder="#F59E0B" defaultValue={item?.accent} />
     <div className="md:col-span-2">
       <FileField label={item?.logo ? 'Replace Logo' : 'College Logo'} name="logo" />
+    </div>
+  </div>
+);
+
+const ExperienceFields = ({ item }: { item?: AdminItem }) => (
+  <div className="grid gap-5 md:grid-cols-2">
+    <Field label="Company / Organization" name="company" placeholder="Budding Mariners, Jaipur Rajasthan" defaultValue={item?.company} />
+    <Field label="Role / Title" name="role" placeholder="Full Stack Web Developer" defaultValue={item?.role} />
+    <Field label="Duration" name="duration" placeholder="Nov 2026 – Present" defaultValue={item?.duration} />
+    <Field label="Location" name="location" placeholder="Remote" defaultValue={item?.location} />
+    <Field label="Accent Color" name="accent" placeholder="#3B82F6" defaultValue={item?.accent} />
+    <FileField label={item?.logo ? 'Replace Logo' : 'Company Logo'} name="logo" />
+    <div className="md:col-span-2">
+      <TextArea
+        label="Highlights (one bullet per line)"
+        name="highlights"
+        placeholder="Develop and maintain responsive websites..."
+        defaultValue={linesValue(item?.highlights)}
+        rows={5}
+      />
     </div>
   </div>
 );

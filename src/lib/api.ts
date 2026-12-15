@@ -2,6 +2,7 @@ import { ACHIEVEMENTS, AchievementData } from '../data/achievements';
 import { BLOGS, BlogData } from '../data/blogs';
 import { CERTIFICATES, CertificateData } from '../data/certificates';
 import { EDUCATION, EducationData } from '../data/education';
+import { EXPERIENCE, ExperienceData } from '../data/experience';
 import { PROJECTS, ProjectData } from '../data/projects';
 
 export const API_BASE = import.meta.env.VITE_API_BASE || (import.meta.env.DEV ? 'http://localhost:4000' : '');
@@ -22,6 +23,7 @@ export interface PortfolioContent {
   certificates: CertificateData[];
   blogs: BlogData[];
   education: EducationData[];
+  experience: ExperienceData[];
   profile: ProfileData;
 }
 
@@ -31,6 +33,7 @@ export const fallbackContent: PortfolioContent = {
   certificates: CERTIFICATES,
   blogs: BLOGS,
   education: EDUCATION,
+  experience: EXPERIENCE,
   profile: {
     githubUrl: 'https://github.com/Amit-akm-22',
     githubImage: 'https://res.cloudinary.com/dfjicmbyb/image/upload/v1782892578/portfolio_uploads/1782892576784-Screenshot-2026-06-26-132155.png',
@@ -135,6 +138,23 @@ const sanitizeEducation = (items: unknown): EducationData[] =>
         }))
     : [];
 
+const sanitizeExperience = (items: unknown): ExperienceData[] =>
+  Array.isArray(items)
+    ? items
+        .filter((item): item is Record<string, any> => Boolean(item && typeof item === 'object'))
+        .map((item, idx) => ({
+          id: String(item.id || `experience-${idx + 1}`),
+          number: String(item.number || String(idx + 1).padStart(2, '0')),
+          company: String(item.company || ''),
+          role: String(item.role || ''),
+          duration: String(item.duration || ''),
+          location: String(item.location || ''),
+          highlights: ensureStringArray(item.highlights),
+          logo: item.logo ? String(item.logo) : '',
+          accent: String(item.accent || '#3B82F6'),
+        }))
+    : [];
+
 export function sanitizePortfolioContent(
   raw: any,
   options: { fallbackOnEmpty?: boolean } = { fallbackOnEmpty: true }
@@ -145,6 +165,7 @@ export function sanitizePortfolioContent(
   const achievements = sanitizeAchievements(raw?.achievements);
   const certificates = sanitizeCertificates(raw?.certificates);
   const education = sanitizeEducation(raw?.education);
+  const experience = sanitizeExperience(raw?.experience);
   const blogs = Array.isArray(raw?.blogs) ? (raw.blogs as BlogData[]) : BLOGS;
 
   const pickList = <T,>(list: T[], fallbackList: T[]): T[] => {
@@ -161,6 +182,7 @@ export function sanitizePortfolioContent(
     certificates: Array.isArray(raw?.certificates) ? pickList(certificates, CERTIFICATES) : CERTIFICATES,
     blogs: pickList(blogs, BLOGS),
     education: Array.isArray(raw?.education) ? pickList(education, EDUCATION) : EDUCATION,
+    experience: Array.isArray(raw?.experience) ? pickList(experience, EXPERIENCE) : EXPERIENCE,
     profile: {
       githubUrl: String(rawProfile.githubUrl || fallbackContent.profile.githubUrl),
       githubImage: String(rawProfile.githubImage || fallbackContent.profile.githubImage),
@@ -241,7 +263,9 @@ export async function getPortfolioContent(options: { fallbackOnEmpty?: boolean; 
   }
 }
 
-export async function createContent(type: 'projects' | 'achievements' | 'certificates' | 'blogs' | 'education', formData: FormData) {
+export type ManagedContentType = 'projects' | 'achievements' | 'certificates' | 'blogs' | 'education' | 'experience';
+
+export async function createContent(type: ManagedContentType, formData: FormData) {
   const response = await fetch(`${API_BASE}/api/${type}`, {
     method: 'POST',
     headers: authHeaders(),
@@ -259,7 +283,7 @@ export async function createContent(type: 'projects' | 'achievements' | 'certifi
   return response.json();
 }
 
-export async function updateContent(type: 'projects' | 'achievements' | 'certificates' | 'blogs' | 'education', id: string, formData: FormData) {
+export async function updateContent(type: ManagedContentType, id: string, formData: FormData) {
   const response = await fetch(`${API_BASE}/api/${type}/${id}`, {
     method: 'PUT',
     headers: authHeaders(),
@@ -277,7 +301,7 @@ export async function updateContent(type: 'projects' | 'achievements' | 'certifi
   return response.json();
 }
 
-export async function deleteContent(type: 'projects' | 'achievements' | 'certificates' | 'blogs' | 'education', id: string) {
+export async function deleteContent(type: ManagedContentType, id: string) {
   const response = await fetch(`${API_BASE}/api/${type}/${id}`, {
     method: 'DELETE',
     headers: authHeaders(),
@@ -294,7 +318,7 @@ export async function deleteContent(type: 'projects' | 'achievements' | 'certifi
   return response.json();
 }
 
-export async function reorderContent(type: 'projects' | 'achievements' | 'certificates' | 'blogs' | 'education', ids: string[]) {
+export async function reorderContent(type: ManagedContentType, ids: string[]) {
   const response = await fetch(`${API_BASE}/api/${type}/reorder`, {
     method: 'PATCH',
     headers: { ...authHeaders(), 'Content-Type': 'application/json' },

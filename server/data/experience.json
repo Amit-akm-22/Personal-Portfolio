@@ -1,0 +1,32 @@
+[
+  {
+    "id": "budding-mariners-full-stack-web-developer",
+    "number": "01",
+    "company": "Budding Mariners, Jaipur Rajasthan",
+    "role": "Full Stack Web Developer",
+    "duration": "Nov 2026 – Present",
+    "location": "Remote",
+    "highlights": [
+      "Develop and maintain responsive websites and landing pages, focusing on performance, security, and reliability.",
+      "Manage Shopify stores, CRM integrations, lead-generation forms, and automated workflows.",
+      "Implement marketing analytics and conversion tracking using GA4, Google Tag Manager, Meta Pixel, and UTM parameters."
+    ],
+    "logo": "",
+    "accent": "#3B82F6"
+  },
+  {
+    "id": "sdc-mits-gwalior-core-member",
+    "number": "02",
+    "company": "Software Development Cell (SDC), MITS Gwalior",
+    "role": "Core Member",
+    "duration": "Feb 2026 – Present",
+    "location": "Gwalior, Madhya Pradesh, India",
+    "highlights": [
+      "Developed and maintained the MITS NbN Portal, digitizing student services and administrative workflows.",
+      "Built Bonafide, NOC, and No-Dues certificate modules with REST APIs and MongoDB integration.",
+      "Collaborated on scalable React.js, Node.js, and Express.js solutions, supporting 7,000+ users."
+    ],
+    "logo": "",
+    "accent": "#60A5FA"
+  }
+]
