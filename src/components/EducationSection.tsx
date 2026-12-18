@@ -43,7 +43,7 @@ const EducationSection = () => {
                       src={item.logo}
                       alt={`${item.college} logo`}
                       className="max-h-full max-w-full object-contain"
-                      loading="lazy"
+                      decoding="async"
                     />
                   ) : (
                     <div

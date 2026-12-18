@@ -59,7 +59,7 @@ const AchievementsSection = () => {
                         src={achievement.image}
                         alt={`${achievement.title} image`}
                         className="h-full w-full object-contain"
-                        loading="lazy"
+                        decoding="async"
                         onError={(e) => {
                           const img = e.currentTarget;
                           if (img.dataset.fallbackApplied) return;

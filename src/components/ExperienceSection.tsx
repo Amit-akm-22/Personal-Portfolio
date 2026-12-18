@@ -12,7 +12,7 @@ const ExperienceLogo = ({ logo, company, accent }: { logo?: string; company: str
         src={logo}
         alt={`${company} logo`}
         className="max-h-full max-w-full object-contain"
-        loading="lazy"
+        decoding="async"
         onError={() => setFailed(true)}
       />
     );

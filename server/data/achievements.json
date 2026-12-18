@@ -1,32 +1,7 @@
 [
   {
-    "id": "1st-prize-hacksetu-1-0-national-level-hackathon",
-    "number": "01",
-    "title": "1st Prize – HackSetu 1.0 National-Level Hackathon",
-    "issuer": "Amity University Madhya Pradesh, Gwalior",
-    "date": "5 November",
-    "category": "Hackathon",
-    "summary": "Secured 1st Prize at HackSetu 1.0, a national-level hackathon hosted by Amity University Madhya Pradesh, among 600+ teams.",
-    "details": "Developed the Smart Pilgrim Assistant System using AI and IoT to make pilgrimages safer and smarter. Selected among 60 teams for the offline finale and won 1st Prize through innovation, teamwork, and technical execution.",
-    "highlights": [
-      "Secured 1st Prize among 600+ participating teams; selected among 60 teams for the offline finale. Built the Smart Pilgrim Assistant System to make pilgrimages safer and smarter using AI and IoT."
-    ],
-    "skills": [
-      "Problem Solving",
-      "Teamwork",
-      "Full-Stack Development"
-    ],
-    "certificateUrl": "",
-    "image": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1791875690/portfolio_uploads/1791875689219-Screenshot-2026-10-13-124315.jpg",
-    "galleryImages": [
-      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1791875690/portfolio_uploads/1791875689219-Screenshot-2026-10-13-124315.jpg",
-      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1791875692/portfolio_uploads/1791875690390-Screenshot-2026-10-13-12-40-08-93-254de13a4bc8758c9908fff1f73e3725.jpg"
-    ],
-    "accent": "#4ADE80"
-  },
-  {
     "id": "1st-runner-up-tit-technotsav-challenge-2026",
-    "number": "02",
+    "number": "01",
     "title": "1st Runner-Up – TIT Technotsav Challenge 2026",
     "issuer": "Technocrats Institute of Technology (TIT), Bhopal",
     "date": "2026",
@@ -52,5 +27,57 @@
     "galleryImages": [
       "https://res.cloudinary.com/dfjicmbyb/image/upload/v1782895117/portfolio_uploads/1782895115648-Screenshot-2026-07-01-140813.jpg"
     ]
+  },
+  {
+    "id": "devsprint-2k26-second-runner-up",
+    "number": "02",
+    "title": "DevSprint 2K26 – Second Runner-Up",
+    "issuer": "Madhav Institute of Technology & Science (MITS), Gwalior ",
+    "date": "2026",
+    "category": "Hackathon",
+    "summary": "Secured the Second Runner-Up position at DevSprint 2K26, a national-level hackathon organized by Google Developer Groups on Campus at MITS Gwalior. Competed with Team SarthiX, demonstrating innovation, teamwork, and problem-solving skills while leveraging the power of AI.",
+    "details": "Proud to have secured the Second Runner-Up position at DevSprint 2K26 – Leveraging the Power of AI, a national-level hackathon organized by Google Developer Groups on Campus at Madhav Institute of Technology & Science, Gwalior.",
+    "highlights": [
+      "Secured Second Runner-Up position with Team SarthiX"
+    ],
+    "skills": [
+      "AI",
+      "Problem Solving",
+      "Teamwork",
+      "Innovation",
+      "Collaboration",
+      "Critical Thinking"
+    ],
+    "certificateUrl": "",
+    "image": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797100908/portfolio_uploads/1797100905948-Screenshot-2026-12-13-000804.jpg",
+    "galleryImages": [
+      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797100908/portfolio_uploads/1797100905948-Screenshot-2026-12-13-000804.jpg"
+    ],
+    "accent": "#4ADE80"
+  },
+  {
+    "id": "1st-prize-hacksetu-1-0-national-level-hackathon",
+    "number": "03",
+    "title": "1st Prize – HackSetu 1.0 National-Level Hackathon",
+    "issuer": "Amity University Madhya Pradesh, Gwalior",
+    "date": "5 November",
+    "category": "Hackathon",
+    "summary": "Secured 1st Prize at HackSetu 1.0, a national-level hackathon hosted by Amity University Madhya Pradesh, among 600+ teams.",
+    "details": "Developed the Smart Pilgrim Assistant System using AI and IoT to make pilgrimages safer and smarter. Selected among 60 teams for the offline finale and won 1st Prize through innovation, teamwork, and technical execution.",
+    "highlights": [
+      "Secured 1st Prize among 600+ participating teams; selected among 60 teams for the offline finale. Built the Smart Pilgrim Assistant System to make pilgrimages safer and smarter using AI and IoT."
+    ],
+    "skills": [
+      "Problem Solving",
+      "Teamwork",
+      "Full-Stack Development"
+    ],
+    "certificateUrl": "",
+    "image": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1791875690/portfolio_uploads/1791875689219-Screenshot-2026-10-13-124315.jpg",
+    "galleryImages": [
+      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1791875690/portfolio_uploads/1791875689219-Screenshot-2026-10-13-124315.jpg",
+      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1791875692/portfolio_uploads/1791875690390-Screenshot-2026-10-13-12-40-08-93-254de13a4bc8758c9908fff1f73e3725.jpg"
+    ],
+    "accent": "#4ADE80"
   }
 ]

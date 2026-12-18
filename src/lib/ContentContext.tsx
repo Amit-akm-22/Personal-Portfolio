@@ -7,7 +7,7 @@ import {
   sanitizePortfolioContent,
 } from './api';
 
-const CACHE_KEY = 'portfolio_content_cache_v3';
+const CACHE_KEY = 'portfolio_content_cache_v4';
 
 interface ContentContextValue {
   content: PortfolioContent;

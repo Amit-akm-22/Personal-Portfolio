@@ -3,6 +3,7 @@ import { BLOGS, BlogData } from '../data/blogs';
 import { CERTIFICATES, CertificateData } from '../data/certificates';
 import { EDUCATION, EducationData } from '../data/education';
 import { EXPERIENCE, ExperienceData } from '../data/experience';
+import { PROFILE } from '../data/profile';
 import { PROJECTS, ProjectData } from '../data/projects';
 
 export const API_BASE = import.meta.env.VITE_API_BASE || (import.meta.env.DEV ? 'http://localhost:4000' : '');
@@ -34,14 +35,7 @@ export const fallbackContent: PortfolioContent = {
   blogs: BLOGS,
   education: EDUCATION,
   experience: EXPERIENCE,
-  profile: {
-    githubUrl: 'https://github.com/Amit-akm-22',
-    githubImage: 'https://res.cloudinary.com/dfjicmbyb/image/upload/v1782892578/portfolio_uploads/1782892576784-Screenshot-2026-06-26-132155.png',
-    linkedinUrl: 'https://www.linkedin.com/in/amit-manmode-5b1a23328',
-    linkedinImage: 'https://res.cloudinary.com/dfjicmbyb/image/upload/v1791877274/portfolio_uploads/1791877272508-Screenshot-2026-10-13-131017.jpg',
-    email: 'amit.akm.work@gmail.com',
-    phone: '+91 6264677098'
-  }
+  profile: PROFILE,
 };
 
 export const normalizeExternalUrl = (url?: string): string => {
@@ -138,21 +132,25 @@ const sanitizeEducation = (items: unknown): EducationData[] =>
         }))
     : [];
 
-const sanitizeExperience = (items: unknown): ExperienceData[] =>
+const sanitizeExperience = (items: unknown, fallbackOnEmpty = true): ExperienceData[] =>
   Array.isArray(items)
     ? items
         .filter((item): item is Record<string, any> => Boolean(item && typeof item === 'object'))
-        .map((item, idx) => ({
-          id: String(item.id || `experience-${idx + 1}`),
-          number: String(item.number || String(idx + 1).padStart(2, '0')),
-          company: String(item.company || ''),
-          role: String(item.role || ''),
-          duration: String(item.duration || ''),
-          location: String(item.location || ''),
-          highlights: ensureStringArray(item.highlights),
-          logo: item.logo ? String(item.logo) : '',
-          accent: String(item.accent || '#3B82F6'),
-        }))
+        .map((item, idx) => {
+          const id = String(item.id || `experience-${idx + 1}`);
+          const fallbackMatch = fallbackOnEmpty ? EXPERIENCE.find((e) => e.id === id) : undefined;
+          return {
+            id,
+            number: String(item.number || String(idx + 1).padStart(2, '0')),
+            company: String(item.company || ''),
+            role: String(item.role || ''),
+            duration: String(item.duration || ''),
+            location: String(item.location || ''),
+            highlights: ensureStringArray(item.highlights),
+            logo: item.logo ? String(item.logo) : fallbackMatch?.logo || '',
+            accent: String(item.accent || '#3B82F6'),
+          };
+        })
     : [];
 
 export function sanitizePortfolioContent(
@@ -165,7 +163,7 @@ export function sanitizePortfolioContent(
   const achievements = sanitizeAchievements(raw?.achievements);
   const certificates = sanitizeCertificates(raw?.certificates);
   const education = sanitizeEducation(raw?.education);
-  const experience = sanitizeExperience(raw?.experience);
+  const experience = sanitizeExperience(raw?.experience, fallbackOnEmpty);
   const blogs = Array.isArray(raw?.blogs) ? (raw.blogs as BlogData[]) : BLOGS;
 
   const pickList = <T,>(list: T[], fallbackList: T[]): T[] => {
