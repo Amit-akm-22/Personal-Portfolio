@@ -1,7 +1,36 @@
 [
   {
-    "id": "facial-emotion-recognition",
+    "id": "tokenpilot-llm-cost-optimizer",
     "number": "01",
+    "category": "Full Stack",
+    "name": "TokenPilot — LLM Cost Optimizer",
+    "description": "TokenPilot helps developers and startups estimate how much they spend on AI APIs each month and find easy ways to lower those bills without hurting output quality. Users can describe their AI usage in plain English or fill in exact token numbers, compare 19 models across 6 providers (OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and Groq), and see clear savings from switching models, prompt caching, batch processing, and smart traffic routing.",
+    "impact": "Built a complete, zero-budget SaaS cost calculator where AI only converts plain-English descriptions into structured fields while deterministic TypeScript logic handles every dollar calculation with zero double-counting. Added shareable report links (with private emails removed), dark/light themes, 37 automated tests, and full live deployment across Vercel, Render, and Neon PostgreSQL.",
+    "liveUrl": "https://llm-cost-optimizer-five-liart.vercel.app",
+    "githubUrl": "https://github.com/Amit-akm-22/LLM-COST-OPTIMIZER",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "Groq API"
+    ],
+    "heroImage": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070107-Screenshot-2026-12-18-115027.png",
+    "galleryImages": [
+      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070107-Screenshot-2026-12-18-115027.png",
+      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070144-Screenshot-2026-12-18-115047.png"
+    ],
+    "col1Image2": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070144-Screenshot-2026-12-18-115047.png",
+    "col2Image": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070107-Screenshot-2026-12-18-115027.png",
+    "accent": "#7EB8F7",
+    "year": "2026"
+  },
+  {
+    "id": "facial-emotion-recognition",
+    "number": "02",
     "category": "AI & Full Stack",
     "name": "Facial Emotion Recognition",
     "description": "An end-to-end Deep Learning and Computer Vision web application that detects single or multiple faces in uploaded images and live webcam streams, classifies seven visible facial expression categories using a custom TensorFlow/Keras CNN trained on FER-2013, and visualizes model spatial attention with Grad-CAM heatmaps via a FastAPI backend and React + Tailwind + Recharts dashboard.",
@@ -30,7 +59,7 @@
   },
   {
     "id": "nbn-mits-desk",
-    "number": "02",
+    "number": "03",
     "category": "Full Stack",
     "name": "Nbn  Mits Desk",
     "description": "MITS One Desk (NbN Desk) is a centralized, paperless student request portal designed to modernize campus administration. Built entirely with the MERN stack, it digitalizes tedious administrative workflows such as NOC approvals, Bonafide certificate generation, and No Dues clearances. By moving these processes online, the platform significantly reduces processing time, eliminates paperwork, and provides complete transparency for both students and faculty members.",
@@ -54,7 +83,7 @@
   },
   {
     "id": "personal-portfolio",
-    "number": "03",
+    "number": "04",
     "category": "Full Stack ",
     "name": "Personal Portfolio",
     "description": "A modern personal portfolio website showcasing projects, achievements, certificates, education, skills, and contact information with a dynamic admin panel for managing content.",
@@ -80,7 +109,7 @@
   },
   {
     "id": "profitlens-rag-profit-intelligence",
-    "number": "04",
+    "number": "05",
     "category": "AI / Full Stack",
     "name": "ProfitLens — RAG Profit Intelligence",
     "description": "ProfitLens AI is a full-stack financial analytics and Hybrid RAG assistant synced directly with Excel workbooks via Google Drive OAuth 2.0. It orchestrates a 12-node LangGraph pipeline pairing hybrid search (ChromaDB semantic retrieval + BM25 fused with Reciprocal Rank Fusion) and an authoritative Python/Pandas calculation engine with Groq LLM explanations. The platform separates a clean conversational /chat interface from an /admin workbench featuring interactive financial charts, record-level source citations, retrieval inspection, and live Groq token & rate-limit telemetry.",
@@ -108,7 +137,7 @@
   },
   {
     "id": "ai-powered-pdf-question-answering-system",
-    "number": "05",
+    "number": "06",
     "category": "AI",
     "name": "AI-Powered PDF Question Answering System",
     "description": "A production-ready, full-stack web application leveraging Retrieval-Augmented Generation (RAG) to let users have context-aware conversations with uploaded PDF documents. The app features smart semantic search, exact source citations pointing to file names and page numbers, speech-to-text voice input, text-to-speech reading, and real-time streaming-like chat.\r\n",
@@ -135,7 +164,7 @@
   },
   {
     "id": "divya-yatra-smart-pilgrimage-assistance-system",
-    "number": "06",
+    "number": "07",
     "category": "Full Stack ",
     "name": " Divya Yatra – Smart Pilgrimage Assistance System",
     "description": "Divya Yatra is an AI-powered smart pilgrimage management platform designed for Simhastha 2028. The system focuses on smart mobility, crowd intelligence, safety, and digital engagement for pilgrims.",
@@ -156,7 +185,7 @@
   },
   {
     "id": "travel-accommodation-platform",
-    "number": "07",
+    "number": "08",
     "category": "Full Stack ",
     "name": "Travel Accommodation Platform",
     "description": "WonderLust is a modern, high-end travel booking platform designed to connect travelers with unique stays and experiences. Built with the MERN Stack, it features a stunning Glassmorphism UI, Dynamic UPI Payments, and Interactive Maps.",
@@ -177,7 +206,7 @@
   },
   {
     "id": "eduvault-digital-document-locker",
-    "number": "08",
+    "number": "09",
     "category": "Full Stack ",
     "name": "EduVault - Digital Document Locker",
     "description": "EduVault is a secure MERN stack application allowing users to store and manage personal documents like certificates, resumes, and IDs",
@@ -198,7 +227,7 @@
   },
   {
     "id": "run-time-qr-generator",
-    "number": "09",
+    "number": "10",
     "category": "HTML",
     "name": "Run-Time QR Generator",
     "description": "Create flawless, scannable UPI payment QR codes instantly directly in your browser. This application provides a beautifully crafted premium dark mode interface with offline capabilities — your data is never sent to any server.\r\n\r\n",

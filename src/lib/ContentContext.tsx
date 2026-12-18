@@ -7,7 +7,16 @@ import {
   sanitizePortfolioContent,
 } from './api';
 
-const CACHE_KEY = 'portfolio_content_cache_v4';
+const CACHE_KEY = 'portfolio_content_cache_v5';
+const DATA_FINGERPRINT = [
+  fallbackContent.projects.length,
+  fallbackContent.projects[0]?.id || '',
+  fallbackContent.achievements.length,
+  fallbackContent.certificates.length,
+  fallbackContent.experience.length,
+  fallbackContent.profile.githubImage,
+  fallbackContent.profile.linkedinImage,
+].join('|');
 
 interface ContentContextValue {
   content: PortfolioContent;
@@ -20,7 +29,9 @@ const getInitialContent = (): PortfolioContent => {
     const raw = window.localStorage.getItem(CACHE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      return sanitizePortfolioContent(parsed, { fallbackOnEmpty: true });
+      if (parsed?.fingerprint === DATA_FINGERPRINT && parsed?.data) {
+        return sanitizePortfolioContent(parsed.data, { fallbackOnEmpty: true });
+      }
     }
   } catch {
     // ignore corrupted localStorage data
@@ -65,7 +76,10 @@ export const ContentProvider = ({ children }: { children: ReactNode }) => {
         if (!cancelled && data) {
           setContent(data);
           try {
-            window.localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+            window.localStorage.setItem(
+              CACHE_KEY,
+              JSON.stringify({ fingerprint: DATA_FINGERPRINT, data })
+            );
           } catch {
             // ignore localStorage quota errors
           }
