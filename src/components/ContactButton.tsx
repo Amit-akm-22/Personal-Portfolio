@@ -1,3 +1,6 @@
+import type { MouseEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
+
 interface ContactButtonProps {
   label?: string;
   href?: string;
@@ -11,10 +14,24 @@ const ContactButton = ({
   onClick,
   className = '',
 }: ContactButtonProps) => {
+  const navigate = useNavigate();
+
+  const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.();
+    if (!href.startsWith('#')) return;
+    e.preventDefault();
+    const targetEl = document.getElementById(href.slice(1));
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      navigate('/');
+    }
+  };
+
   return (
     <a
       href={href}
-      onClick={onClick}
+      onClick={handleClick}
       className={`inline-flex items-center justify-center rounded-full px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base font-medium uppercase tracking-widest text-white whitespace-nowrap transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] ${className}`}
       style={{
         background:

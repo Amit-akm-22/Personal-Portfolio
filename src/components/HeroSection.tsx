@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, FileText, Github, Linkedin, Mail, Phone, X } from 'lucide-react';
 import FadeIn from './FadeIn';
@@ -82,6 +83,16 @@ const HeroSection = () => {
     { icon: Phone, label: 'Phone', href: telHref, external: false },
   ];
 
+  const handleSectionLinkClick = (e: ReactMouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!href.startsWith('#')) return;
+    const targetId = href.slice(1);
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <section
       id="hero"
@@ -145,7 +156,12 @@ const HeroSection = () => {
               const itemClasses =
                 'relative rounded-full px-3.5 xl:px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] text-[#D7E2EA]/80 transition-all duration-200 hover:bg-white/[0.09] hover:text-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]';
               return link.href.startsWith('#') ? (
-                <a key={link.label} href={link.href} className={itemClasses}>
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={(e) => handleSectionLinkClick(e, link.href)}
+                  className={itemClasses}
+                >
                   {link.label}
                 </a>
               ) : (
@@ -159,6 +175,7 @@ const HeroSection = () => {
           {/* Right: 3D Bevelled Contact CTA Pill */}
           <a
             href="#contact"
+            onClick={(e) => handleSectionLinkClick(e, '#contact')}
             className="group relative inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-gradient-to-b from-[#202530]/90 to-[#11141B]/95 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#EEF4F8] shadow-[0_12px_28px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.24)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:text-white sm:px-5 sm:py-2.5 sm:text-xs"
           >
             <span
@@ -195,7 +212,7 @@ const HeroSection = () => {
                     <a
                       key={link.label}
                       href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={(e) => handleSectionLinkClick(e, link.href)}
                       className={rowClasses}
                     >
                       {rowContent}
@@ -272,6 +289,7 @@ const HeroSection = () => {
                 </Magnet>
                 <a
                   href="#about"
+                  onClick={(e) => handleSectionLinkClick(e, '#about')}
                   className="inline-flex items-center rounded-full border border-white/20 bg-white/[0.07] px-6 py-2.5 sm:py-3 text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-white/90 shadow-[0_12px_26px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.13] hover:text-white"
                 >
                   About Me
