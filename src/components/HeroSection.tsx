@@ -238,7 +238,7 @@ const HeroSection = () => {
       <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col justify-between px-6 pt-3 md:grid md:grid-cols-12 md:items-stretch md:gap-4 md:px-10 md:pt-2">
         {/* Left Column: Status Pill + Heading + Subtitle + CTAs + 3D Tactile Social Keycaps */}
         <div className="relative z-20 shrink-0 md:col-span-6 md:flex md:flex-col md:justify-center md:pt-8 lg:pt-12 md:pb-6">
-          <div className="hero-settle pt-2 sm:pt-4 md:pt-0">
+          <div className="hero-settle pt-7 sm:pt-8 md:pt-0">
             {/* Subtle availability indicator pill */}
             <div className="mb-3.5 md:mb-4 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-md">
               <span className="relative flex h-2 w-2">
@@ -277,20 +277,20 @@ const HeroSection = () => {
 
             {/* Primary CTA Buttons (3D specular glass & ice-silver pill aesthetic) */}
             <FadeIn immediate delay={0.2} y={14}>
-              <div className="mt-4 md:mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-5 md:mt-6 flex flex-nowrap sm:flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3">
                 <Magnet padding={55} strength={7}>
                   <Link
                     to="/projects"
-                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-b from-[#EEF4F8] to-[#CFDCE6] px-6 py-2.5 sm:py-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#0C0C0C] shadow-[0_14px_32px_rgba(215,226,234,0.22),inset_0_1px_0_#FFFFFF] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_38px_rgba(215,226,234,0.3),inset_0_1px_0_#FFFFFF]"
+                    className="group relative inline-flex shrink-0 items-center gap-1.5 sm:gap-2 overflow-hidden whitespace-nowrap rounded-full bg-gradient-to-b from-[#EEF4F8] to-[#CFDCE6] px-3.5 sm:px-6 py-2.5 sm:py-3 text-[10px] sm:text-xs font-bold uppercase tracking-[0.11em] sm:tracking-[0.18em] text-[#0C0C0C] shadow-[0_14px_32px_rgba(215,226,234,0.22),inset_0_1px_0_#FFFFFF] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_38px_rgba(215,226,234,0.3),inset_0_1px_0_#FFFFFF]"
                   >
                     Projects
-                    <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
+                    <ArrowRight size={13} className="sm:w-[14px] sm:h-[14px] transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </Magnet>
                 <a
                   href="#about"
                   onClick={(e) => handleSectionLinkClick(e, '#about')}
-                  className="inline-flex items-center rounded-full border border-white/20 bg-white/[0.07] px-6 py-2.5 sm:py-3 text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-white/90 shadow-[0_12px_26px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.13] hover:text-white"
+                  className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-white/20 bg-white/[0.07] px-3.5 sm:px-6 py-2.5 sm:py-3 text-[10px] sm:text-xs font-medium uppercase tracking-[0.11em] sm:tracking-[0.18em] text-white/90 shadow-[0_12px_26px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.13] hover:text-white"
                 >
                   About Me
                 </a>
@@ -298,9 +298,9 @@ const HeroSection = () => {
                   href={RESUME_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.07] px-5 py-2.5 sm:py-3 text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-white/90 shadow-[0_12px_26px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.13] hover:text-white"
+                  className="group inline-flex shrink-0 items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-full border border-white/20 bg-white/[0.07] px-3.5 sm:px-5 py-2.5 sm:py-3 text-[10px] sm:text-xs font-medium uppercase tracking-[0.11em] sm:tracking-[0.18em] text-white/90 shadow-[0_12px_26px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.13] hover:text-white"
                 >
-                  <FileText size={14} className="text-[#D7E2EA] transition-transform duration-300 group-hover:scale-110" />
+                  <FileText size={13} className="sm:w-[14px] sm:h-[14px] text-[#D7E2EA] transition-transform duration-300 group-hover:scale-110" />
                   Resume
                 </a>
               </div>
@@ -308,7 +308,7 @@ const HeroSection = () => {
 
             {/* 3D Bevelled Obsidian Social Keycaps */}
             <FadeIn immediate delay={0.24} y={12}>
-              <div className="mt-4 md:mt-6 flex items-center gap-3">
+              <div className="mt-4 md:mt-6 flex items-center justify-center md:justify-start gap-3">
                 {socialLinks.map((item) => {
                   const Icon = item.icon;
                   return (
