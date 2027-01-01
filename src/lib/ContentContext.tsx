@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import {
+  API_BASE,
   getPortfolioContent,
   fallbackContent,
   PortfolioContent,
@@ -44,21 +45,34 @@ const ContentContext = createContext<ContentContextValue>({
   loading: true,
 });
 
+const isLocalDevApi = /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(API_BASE);
+
 /**
  * Fetch with automatic retry/backoff for Render cold-start delays (~50s).
- * Stops immediately if the endpoint returns HTML instead of JSON.
+ * Stops immediately on unmount, HTML responses, or offline localhost dev servers.
  */
-async function fetchWithRetry(maxAttempts = 5, baseDelayMs = 2000): Promise<PortfolioContent | null> {
+async function fetchWithRetry(
+  maxAttempts = isLocalDevApi ? 1 : 5,
+  baseDelayMs = 2000,
+  signal?: AbortSignal
+): Promise<PortfolioContent | null> {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    if (signal?.aborted) return null;
     try {
-      const content = await getPortfolioContent({ fallbackOnEmpty: true, timeoutMs: 12000 });
+      const content = await getPortfolioContent({ fallbackOnEmpty: true, timeoutMs: 12000, signal });
       return content;
     } catch (error) {
-      if (error instanceof NonJsonApiError) {
+      if (signal?.aborted || error instanceof NonJsonApiError) {
         return null;
       }
       if (attempt === maxAttempts) return null;
-      await new Promise((r) => setTimeout(r, baseDelayMs * attempt));
+      await new Promise<void>((resolve) => {
+        const timer = window.setTimeout(resolve, baseDelayMs * attempt);
+        signal?.addEventListener('abort', () => {
+          window.clearTimeout(timer);
+          resolve();
+        }, { once: true });
+      });
     }
   }
   return null;
@@ -70,8 +84,9 @@ export const ContentProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
 
-    fetchWithRetry()
+    fetchWithRetry(isLocalDevApi ? 1 : 5, 2000, controller.signal)
       .then((data) => {
         if (!cancelled && data) {
           setContent(data);
@@ -93,6 +108,7 @@ export const ContentProvider = ({ children }: { children: ReactNode }) => {
 
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, []);
 

@@ -240,10 +240,18 @@ export async function loginAdmin(username: string, password: string) {
   return data.token;
 }
 
-export async function getPortfolioContent(options: { fallbackOnEmpty?: boolean; timeoutMs?: number } = {}): Promise<PortfolioContent> {
-  const { fallbackOnEmpty = true, timeoutMs = 12000 } = options;
+export async function getPortfolioContent(
+  options: { fallbackOnEmpty?: boolean; timeoutMs?: number; signal?: AbortSignal } = {}
+): Promise<PortfolioContent> {
+  const { fallbackOnEmpty = true, timeoutMs = 12000, signal: externalSignal } = options;
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  const onExternalAbort = () => controller.abort();
+
+  if (externalSignal) {
+    if (externalSignal.aborted) controller.abort();
+    else externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+  }
 
   try {
     const response = await fetch(`${API_BASE}/api/content`, { signal: controller.signal });
@@ -258,6 +266,9 @@ export async function getPortfolioContent(options: { fallbackOnEmpty?: boolean; 
     return sanitizePortfolioContent(content, { fallbackOnEmpty });
   } finally {
     window.clearTimeout(timer);
+    if (externalSignal) {
+      externalSignal.removeEventListener('abort', onExternalAbort);
+    }
   }
 }
 
