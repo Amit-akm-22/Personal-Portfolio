@@ -1,25 +1,35 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
+const resetHomeToTop = (pathname: string) => {
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+  if (pathname === '/' && window.location.hash) {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+};
+
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
+    resetHomeToTop(pathname);
+    const rafId = window.requestAnimationFrame(() => resetHomeToTop(pathname));
+    const timerId = window.setTimeout(() => resetHomeToTop(pathname), 60);
 
-    if (pathname === '/' && window.location.hash) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
+    const onHashOrPageShow = () => resetHomeToTop(window.location.pathname);
+    window.addEventListener('hashchange', onHashOrPageShow);
+    window.addEventListener('pageshow', onHashOrPageShow);
 
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    const rafId = window.requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    });
-
-    return () => window.cancelAnimationFrame(rafId);
-  }, [pathname]);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+      window.removeEventListener('hashchange', onHashOrPageShow);
+      window.removeEventListener('pageshow', onHashOrPageShow);
+    };
+  }, [pathname, hash]);
 
   return null;
 };
