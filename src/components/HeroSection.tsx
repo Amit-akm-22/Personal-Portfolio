@@ -29,7 +29,15 @@ const HeroSection = () => {
   const { content } = useContent();
   const profile = content.profile;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Close mobile menu on Escape
   useEffect(() => {
@@ -90,40 +98,26 @@ const HeroSection = () => {
   };
 
   return (
-    <section
-      id="hero"
-      className="relative flex min-h-screen w-full flex-col overflow-hidden bg-gradient-to-br from-[#0d0f14] via-[#0b0b0e] to-black md:h-screen md:min-h-[640px]"
-    >
-      {/* Subtle architectural coordinate grid & atmospheric studio lighting */}
-      <div className="hero-grid-surface pointer-events-none absolute inset-0" />
+    <>
+      {/* Fixed Navigation Bar (remains pinned to the viewport top while scrolling) */}
       <div
-        className="hero-aura-pulse pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 74% 55%, rgba(187, 204, 215, 0.16) 0%, rgba(126, 184, 247, 0.06) 28%, rgba(100, 105, 115, 0.04) 48%, transparent 72%)',
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 18% 45%, rgba(215, 226, 234, 0.05) 0%, transparent 45%)',
-        }}
-      />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-transparent to-black/35" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-[#0C0C0C] via-[#0C0C0C]/55 to-transparent" />
-
-      {/* Top Navigation Bar (strictly separate above hero body so portrait never overlaps it) */}
-      <FadeIn immediate delay={0} y={-16} className="relative z-30 shrink-0">
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? 'border-b border-white/[0.07] bg-[#090B0E]/82 backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
+            : 'bg-transparent'
+        }`}
+      >
         <header
           id="hero-navbar"
-          className="relative mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 pt-5 pb-3 md:px-10 md:pt-7 md:pb-3.5"
+          className={`relative mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 transition-all duration-300 md:px-10 ${
+            scrolled ? 'py-3 md:py-3.5' : 'pt-5 pb-3 md:pt-7 md:pb-3.5'
+          }`}
         >
           {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((open) => !open)}
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#141720]/85 px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.2em] text-white shadow-[0_8px_20px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl transition hover:border-white/35 hover:bg-white/15 lg:hidden"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#141720]/90 px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.2em] text-white shadow-[0_8px_20px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-xl transition hover:border-white/35 hover:bg-white/15 lg:hidden"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-hero-menu"
           >
@@ -142,7 +136,7 @@ const HeroSection = () => {
           {/* Frosted Obsidian Glass Navigation Capsule */}
           <nav
             aria-label="Primary navigation"
-            className="relative hidden items-center gap-1 rounded-full border border-white/[0.13] bg-[#12151C]/75 p-2 shadow-[0_16px_36px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl lg:flex"
+            className="relative hidden items-center gap-1 rounded-full border border-white/[0.13] bg-[#12151C]/88 p-2 shadow-[0_16px_36px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl lg:flex"
           >
             <span
               aria-hidden="true"
@@ -172,7 +166,7 @@ const HeroSection = () => {
           <button
             type="button"
             onClick={() => scrollToSection('contact')}
-            className="group relative inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-gradient-to-b from-[#202530]/90 to-[#11141B]/95 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#EEF4F8] shadow-[0_12px_28px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.24)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:text-white sm:px-5 sm:py-2.5 sm:text-xs"
+            className="group relative inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-gradient-to-b from-[#202530]/95 to-[#11141B]/95 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#EEF4F8] shadow-[0_12px_28px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.24)] backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:text-white sm:px-5 sm:py-2.5 sm:text-xs"
           >
             <span
               aria-hidden="true"
@@ -187,7 +181,7 @@ const HeroSection = () => {
           {mobileMenuOpen && (
             <div
               id="mobile-hero-menu"
-              className="absolute left-6 right-6 top-[calc(100%+0.5rem)] z-40 overflow-hidden rounded-2xl border border-white/15 bg-[#0E1117]/95 shadow-[0_28px_80px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-2xl lg:hidden"
+              className="absolute left-6 right-6 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-2xl border border-white/15 bg-[#0E1117]/95 shadow-[0_28px_80px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-2xl lg:hidden"
             >
               <div className="grid divide-y divide-white/[0.08]">
                 {NAV_LINKS.map((link, index) => {
@@ -228,7 +222,33 @@ const HeroSection = () => {
             </div>
           )}
         </header>
-      </FadeIn>
+      </div>
+
+      <section
+        id="hero"
+        className="relative flex min-h-screen w-full flex-col overflow-hidden bg-gradient-to-br from-[#0d0f14] via-[#0b0b0e] to-black md:h-screen md:min-h-[640px]"
+      >
+        {/* Subtle architectural coordinate grid & atmospheric studio lighting */}
+        <div className="hero-grid-surface pointer-events-none absolute inset-0" />
+        <div
+          className="hero-aura-pulse pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 74% 55%, rgba(187, 204, 215, 0.16) 0%, rgba(126, 184, 247, 0.06) 28%, rgba(100, 105, 115, 0.04) 48%, transparent 72%)',
+          }}
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 18% 45%, rgba(215, 226, 234, 0.05) 0%, transparent 45%)',
+          }}
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-transparent to-black/35" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-[#0C0C0C] via-[#0C0C0C]/55 to-transparent" />
+
+        {/* Fixed navbar height spacer so hero content starts strictly below the navbar */}
+        <div aria-hidden="true" className="h-[74px] shrink-0 md:h-[92px]" />
 
       {/* Hero Body (flex-1 min-h-0 guarantees portrait fits inside remaining hero height below navbar) */}
       <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col justify-between px-6 pt-3 md:grid md:grid-cols-12 md:items-stretch md:gap-4 md:px-10 md:pt-2">
@@ -405,6 +425,7 @@ const HeroSection = () => {
         </div>
       </div>
     </section>
+    </>
   );
 };
 
