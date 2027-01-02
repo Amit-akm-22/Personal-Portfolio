@@ -13,7 +13,7 @@ import { useContent } from '../lib/ContentContext';
 import { normalizeExternalUrl } from '../lib/api';
 
 const RESUME_URL =
-  'https://drive.google.com/file/d/1fNqJWlZCUK4ylGxOFlGuUMpMROoT8jbA/view?usp=sharing';
+  'https://drive.google.com/file/d/1V8h4PXEaCsn7WHSqZ62XAPbtZoB26Ue9/view?usp=sharing';
 
 const NAV_LINKS = [
   { label: 'About', href: '/about' },

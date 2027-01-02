@@ -1,30 +1,34 @@
 [
   {
-    "id": "tokenpilot-llm-cost-optimizer",
+    "id": "mits-ai-copilot-mits-chat-bot",
     "number": "01",
-    "category": "Full Stack",
-    "name": "TokenPilot — LLM Cost Optimizer",
-    "description": "TokenPilot helps developers and startups estimate how much they spend on AI APIs each month and find easy ways to lower those bills without hurting output quality. Users can describe their AI usage in plain English or fill in exact token numbers, compare 19 models across 6 providers (OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and Groq), and see clear savings from switching models, prompt caching, batch processing, and smart traffic routing.",
-    "impact": "Built a complete, zero-budget SaaS cost calculator where AI only converts plain-English descriptions into structured fields while deterministic TypeScript logic handles every dollar calculation with zero double-counting. Added shareable report links (with private emails removed), dark/light themes, 37 automated tests, and full live deployment across Vercel, Render, and Neon PostgreSQL.",
-    "liveUrl": "https://llm-cost-optimizer-five-liart.vercel.app",
-    "githubUrl": "https://github.com/Amit-akm-22/LLM-COST-OPTIMIZER",
+    "category": "AI / Full Stack",
+    "name": "MITS AI Copilot (MITS Chat Bot)",
+    "description": "An AI assistant built for Madhav Institute of Technology & Science (MITS), Gwalior that helps students and visitors get instant, accurate answers about admissions, courses, faculty, fees, labs, and placements. It combines hybrid search (vector search, keyword search, and a knowledge graph) with real-time streaming responses, conversation memory across sessions, an admin dashboard for managing documents and FAQs, and secure MITS NbN Portal linking (OAuth 2.0 PKCE) so students can check their live No-Dues, NOC, and Bonafide status directly in chat.",
+    "impact": "Eliminated the need for students to manually search across dozens of college webpages and PDFs by indexing 349 institutional documents and 6,500+ searchable chunks in PostgreSQL (pgvector) with source-grounded answers and downloadable PDF links. Added persistent multi-turn chat memory, user-isolated NbN portal integration for real-time clearance tracking, and a full admin monitoring and live web-crawler dashboard deployed in production on Vercel, Render, and Neon.",
+    "liveUrl": "https://mits-chat-bot.vercel.app",
+    "githubUrl": "#",
     "tech": [
+      "Next.js",
       "React",
       "TypeScript",
-      "Tailwind CSS",
-      "Node.js",
-      "Express",
+      "FastAPI",
+      "Python",
+      "LangGraph",
       "PostgreSQL",
-      "Prisma",
-      "Groq API"
+      "pgvector",
+      "Redis",
+      "Groq LLM",
+      "Docker",
+      "OAuth 2.0 PKCE"
     ],
-    "heroImage": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070107-Screenshot-2026-12-18-115027.png",
+    "heroImage": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1798889173/portfolio_uploads/1798889171669-Screenshot-2027-01-02-165058.jpg",
     "galleryImages": [
-      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070107-Screenshot-2026-12-18-115027.png",
-      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070144-Screenshot-2026-12-18-115047.png"
+      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1798889173/portfolio_uploads/1798889171669-Screenshot-2027-01-02-165058.jpg",
+      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1798889174/portfolio_uploads/1798889172781-Screenshot-2027-01-02-165117.jpg"
     ],
-    "col1Image2": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070144-Screenshot-2026-12-18-115047.png",
-    "col2Image": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070107-Screenshot-2026-12-18-115027.png",
+    "col1Image2": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1798889174/portfolio_uploads/1798889172781-Screenshot-2027-01-02-165117.jpg",
+    "col2Image": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1798889173/portfolio_uploads/1798889171669-Screenshot-2027-01-02-165058.jpg",
     "accent": "#7EB8F7",
     "year": "2026"
   },
@@ -82,13 +86,69 @@
     "year": "2026"
   },
   {
-    "id": "personal-portfolio",
+    "id": "tokenpilot-llm-cost-optimizer",
     "number": "04",
+    "category": "Full Stack",
+    "name": "TokenPilot — LLM Cost Optimizer",
+    "description": "TokenPilot helps developers and startups estimate how much they spend on AI APIs each month and find easy ways to lower those bills without hurting output quality. Users can describe their AI usage in plain English or fill in exact token numbers, compare 19 models across 6 providers (OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and Groq), and see clear savings from switching models, prompt caching, batch processing, and smart traffic routing.",
+    "impact": "Built a complete, zero-budget SaaS cost calculator where AI only converts plain-English descriptions into structured fields while deterministic TypeScript logic handles every dollar calculation with zero double-counting. Added shareable report links (with private emails removed), dark/light themes, 37 automated tests, and full live deployment across Vercel, Render, and Neon PostgreSQL.",
+    "liveUrl": "https://llm-cost-optimizer-five-liart.vercel.app",
+    "githubUrl": "https://github.com/Amit-akm-22/LLM-COST-OPTIMIZER",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "Groq API"
+    ],
+    "heroImage": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070107-Screenshot-2026-12-18-115027.png",
+    "galleryImages": [
+      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070107-Screenshot-2026-12-18-115027.png",
+      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070144-Screenshot-2026-12-18-115047.png"
+    ],
+    "col1Image2": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070144-Screenshot-2026-12-18-115047.png",
+    "col2Image": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1797575071/portfolio_uploads/1797575070107-Screenshot-2026-12-18-115027.png",
+    "accent": "#7EB8F7",
+    "year": "2026"
+  },
+  {
+    "id": "prowider",
+    "number": "05",
+    "category": "Full Stacl",
+    "name": "Prowider",
+    "description": "An enterprise full-stack lead generation, management, and automated 3-provider distribution platform built with Next.js 15, TypeScript, MongoDB, and Socket.IO. It captures customer service enquiries without requiring registration and matches each valid lead to exactly three eligible, quota-verified providers using mandatory partner locks, deterministic round-robin rotation, and an integrated admin operations console with subscription billing and outbox notifications.",
+    "impact": "Replaces manual lead routing with persistent cursor-based round-robin rotation, manual reassignment guardrails with audit trails, and an outbox notification pipeline that prevents duplicate provider assignments on retries.",
+    "liveUrl": "https://prowider-lake.vercel.app",
+    "githubUrl": "https://github.com/Amit-akm-22/PROWIDER",
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Node.js",
+      "MongoDB",
+      "Socket.IO",
+      "Tailwind CSS"
+    ],
+    "heroImage": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1798305393/portfolio_uploads/1798305391364-Screenshot-2026-12-26-224529.jpg",
+    "galleryImages": [
+      "https://res.cloudinary.com/dfjicmbyb/image/upload/v1798305393/portfolio_uploads/1798305392243-Screenshot-2026-12-26-224605.png"
+    ],
+    "col1Image2": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1798305393/portfolio_uploads/1798305391364-Screenshot-2026-12-26-224529.jpg",
+    "col2Image": "https://res.cloudinary.com/dfjicmbyb/image/upload/v1798305393/portfolio_uploads/1798305392243-Screenshot-2026-12-26-224605.png",
+    "accent": "#7EB8F7",
+    "year": "2026"
+  },
+  {
+    "id": "personal-portfolio",
+    "number": "06",
     "category": "Full Stack ",
     "name": "Personal Portfolio",
     "description": "A modern personal portfolio website showcasing projects, achievements, certificates, education, skills, and contact information with a dynamic admin panel for managing content.",
     "impact": "Built a complete portfolio system with dynamic project, achievement, and certificate management. The admin panel allows adding, editing, deleting, reordering, and uploading images without changing code, making the portfolio easy to maintain and update.",
-    "liveUrl": "#",
+    "liveUrl": "https://amitmanmode.me/",
     "githubUrl": "#",
     "tech": [
       "React",
@@ -109,7 +169,7 @@
   },
   {
     "id": "profitlens-rag-profit-intelligence",
-    "number": "05",
+    "number": "07",
     "category": "AI / Full Stack",
     "name": "ProfitLens — RAG Profit Intelligence",
     "description": "ProfitLens AI is a full-stack financial analytics and Hybrid RAG assistant synced directly with Excel workbooks via Google Drive OAuth 2.0. It orchestrates a 12-node LangGraph pipeline pairing hybrid search (ChromaDB semantic retrieval + BM25 fused with Reciprocal Rank Fusion) and an authoritative Python/Pandas calculation engine with Groq LLM explanations. The platform separates a clean conversational /chat interface from an /admin workbench featuring interactive financial charts, record-level source citations, retrieval inspection, and live Groq token & rate-limit telemetry.",
@@ -137,7 +197,7 @@
   },
   {
     "id": "ai-powered-pdf-question-answering-system",
-    "number": "06",
+    "number": "08",
     "category": "AI",
     "name": "AI-Powered PDF Question Answering System",
     "description": "A production-ready, full-stack web application leveraging Retrieval-Augmented Generation (RAG) to let users have context-aware conversations with uploaded PDF documents. The app features smart semantic search, exact source citations pointing to file names and page numbers, speech-to-text voice input, text-to-speech reading, and real-time streaming-like chat.\r\n",
@@ -164,7 +224,7 @@
   },
   {
     "id": "divya-yatra-smart-pilgrimage-assistance-system",
-    "number": "07",
+    "number": "09",
     "category": "Full Stack ",
     "name": " Divya Yatra – Smart Pilgrimage Assistance System",
     "description": "Divya Yatra is an AI-powered smart pilgrimage management platform designed for Simhastha 2028. The system focuses on smart mobility, crowd intelligence, safety, and digital engagement for pilgrims.",
@@ -185,7 +245,7 @@
   },
   {
     "id": "travel-accommodation-platform",
-    "number": "08",
+    "number": "10",
     "category": "Full Stack ",
     "name": "Travel Accommodation Platform",
     "description": "WonderLust is a modern, high-end travel booking platform designed to connect travelers with unique stays and experiences. Built with the MERN Stack, it features a stunning Glassmorphism UI, Dynamic UPI Payments, and Interactive Maps.",
@@ -206,7 +266,7 @@
   },
   {
     "id": "eduvault-digital-document-locker",
-    "number": "09",
+    "number": "11",
     "category": "Full Stack ",
     "name": "EduVault - Digital Document Locker",
     "description": "EduVault is a secure MERN stack application allowing users to store and manage personal documents like certificates, resumes, and IDs",
@@ -227,7 +287,7 @@
   },
   {
     "id": "run-time-qr-generator",
-    "number": "10",
+    "number": "12",
     "category": "HTML",
     "name": "Run-Time QR Generator",
     "description": "Create flawless, scannable UPI payment QR codes instantly directly in your browser. This application provides a beautifully crafted premium dark mode interface with offline capabilities — your data is never sent to any server.\r\n\r\n",
